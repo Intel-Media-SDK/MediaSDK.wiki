@@ -1,0 +1,182 @@
+__TOC__
+
+=Binary kernels table=
+
+The following table describes binary kernels which are used by Media SDK.
+{| class="wikitable"
+!Binary kernel
+!Kernel source(s)
+!Supported platforms
+!Feature
+!width="50%"|Media SDK uAPI
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/include/genx_fcopy_gen7_5_isa.h genx_fcopy_gen7_5_isa.h]
+[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/src/genx_fcopy_gen7_5_isa.cpp genx_fcopy_gen7_5_isa.cpp]
+|not published
+|HSW
+|rowspan="3"|Field copy kernel.
+|rowspan="3"|Media SDK VPP is configured with mfxExtVPPFieldProcessing
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/include/genx_fcopy_gen8_isa.h genx_fcopy_gen8_isa.h]
+[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/genx_fcopy_gen8_isa.cpp genx_fcopy_gen8_isa.cpp]
+|not published
+|BDW
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/include/genx_fcopy_gen9_isa.h genx_fcopy_gen9_isa.h]
+[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/genx_fcopy_gen9_isa.cpp genx_fcopy_gen9_isa.cpp]
+|not published
+|SKL, BXT, KBL, CFL, GLK
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/include/genx_hsw_simple_me_isa.h genx_hsw_simple_me_isa.h]
+[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/src/genx_hsw_simple_me_isa.cpp genx_hsw_simple_me_isa.cpp]
+|not published
+|HSW
+|rowspan="3"|Look Ahead kernel
+|Used if one of the following conditions is met:
+* mfxInfoMFX::RateControlMethod = MFX_RATECONTROL_LA
+* mfxInfoMFX::RateControlMethod = MFX_RATECONTROL_LA_ICQ
+Kernel configuration options exposed in MediaSDK uAPI:
+* mfxExtCodingOption2::LookAheadDepth
+* mfxExtCodingOption2::LookAheadDS
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/include/genx_bdw_simple_me_isa.h genx_bdw_simple_me_isa.h]
+[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/src/genx_bdw_simple_me_isa.cpp genx_bdw_simple_me_isa.cpp]
+|not published
+|BDW
+|Used if one of the following conditions is met:
+* mfxInfoMFX::RateControlMethod = MFX_RATECONTROL_LA
+* mfxInfoMFX::RateControlMethod = MFX_RATECONTROL_LA_ICQ
+* mfxInfoMFX::RateControlMethod = MFX_RATECONTROL_LA_EXT
+* mfxInfoMFX::RateControlMethod = MFX_RATECONTROL_LA_HRD
+Kernel configuration options exposed in MediaSDK uAPI:
+* mfxExtCodingOption2::LookAheadDepth
+* mfxExtCodingOption2::LookAheadDS
+* mfxExtCodingOption2::MaxSliceSize
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/include/genx_skl_simple_me_isa.h genx_skl_simple_me_isa.h]
+[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/src/genx_skl_simple_me_isa.cpp genx_skl_simple_me_isa.cpp]
+|not published
+|SKL, BXT, KBL, CFL, GLK
+|Used if one of the following conditions is met:
+* mfxInfoMFX::RateControlMethod = MFX_RATECONTROL_LA
+* mfxInfoMFX::RateControlMethod = MFX_RATECONTROL_LA_ICQ
+* mfxInfoMFX::RateControlMethod = MFX_RATECONTROL_LA_EXT
+* mfxInfoMFX::RateControlMethod = MFX_RATECONTROL_LA_HRD
+Kernel configuration options exposed in MediaSDK uAPI:
+* mfxExtCodingOption2::LookAheadDepth
+* mfxExtCodingOption2::LookAheadDS
+* mfxExtCodingOption2::MaxSliceSize with mfxInfoMFX::LowPower=Disabled since VDENC implementation supports this feature natively)
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/include/genx_skl_histogram_isa.h genx_skl_histogram_isa.h]
+[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/src/genx_skl_histogram_isa.cpp genx_skl_histogram_isa.cpp]
+|not published
+|SKL, BXT, KBL, CFL, GLK
+|Weighted Prediction kernel (Fade Detection).
+|mfxExtCodingOption3::FadeDetection
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/copy_kernels/include/cht_copy_kernel_genx_isa.h cht_copy_kernel_genx_isa.h]
+[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/copy_kernels/src/genx_cht_copy_isa.cpp genx_cht_copy_isa.cpp]
+|not published
+|BDW
+|rowspan="2"|GPU copy and horizontal mirroring kernel
+|Used if one of the following conditions is met:
+* System memory I/O with mfxInitParam::GPUCopy = MFX_GPUCOPY_ON
+* Media SDK VPP is configured with mfxExtVPPMirroring::Type = MFX_MIRRORING_HORIZONTAL
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/copy_kernels/include/skl_copy_kernel_genx_isa.h skl_copy_kernel_genx_isa.h]
+[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/copy_kernels/src/genx_skl_copy_isa.cpp genx_skl_copy_isa.cpp]
+|not published
+|SKL, BXT, KBL, CFL, GLK
+|Used if one of the following conditions is met:
+* System memory I/O with mfxInitParam::GPUCopy = MFX_GPUCOPY_ON:
+** For video <> system memory transfrer
+** For BXT, KBL, CFL, GLK (excluding SKL) to support 10-bit color formats (performs copy and shift operation)
+** For Jpeg ARGB support performing RGB<->BGR conversion
+* Media SDK VPP is configured with mfxExtVPPMirroring::Type = MFX_MIRRORING_HORIZONTAL
+Kernel configuration options exposed in MediaSDK uAPI:
+* mfxFrameInfo::Shift (for 10-bit support - for system memory I/O as an option to get data in LSB instead of MSB defined by HW
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/include/genx_mc_bdw_isa.h genx_mc_bdw_isa.h]
+[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/src/genx_mc_bdw_isa.cpp genx_mc_bdw_isa.cpp]
+|not published
+|BDW
+|rowspan="2"|Motion compensation and merge kernel
+|rowspan="6"|Media SDK VPP is configured with mfxExtVppMctf
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/include/genx_mc_skl_isa.h genx_mc_skl_isa.h]
+[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/src/genx_mc_skl_isa.cpp genx_mc_skl_isa.cpp]
+|not published
+|SKL, KBL, CFL, BXT, GLK
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/include/genx_me_bdw_isa.h genx_me_bdw_isa.h]
+[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/src/genx_me_bdw_isa.cpp genx_me_bdw_isa.cpp]
+|not published
+|BDW
+|rowspan="2"|Motion Estimation kernel (runs on VME)
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/include/genx_me_skl_isa.h genx_me_skl_isa.h]
+[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/src/genx_me_skl_isa.cpp genx_me_skl_isa.cpp]
+|not published
+|SKL, KBL, CFL, BXT, GLK
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/include/genx_sd_bdw_isa.h genx_sd_bdw_isa.h]
+[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/src/genx_sd_bdw_isa.cpp genx_sd_bdw_isa.cpp]
+|not published
+|BDW
+|rowspan="2"|Spatial filtering kernel
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/include/genx_sd_skl_isa.h genx_sd_skl_isa.h]
+[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/src/genx_sd_skl_isa.cpp genx_sd_skl_isa.cpp]
+|not published
+|SKL, KBL, CFL, BXT, GLK
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/scd/asc_genx_bdw_isa.cpp asc_genx_bdw_isa.cpp]
+|not published
+|BDW
+|rowspan="3"|Resizing kernel, does direct subsampling of any size to any size
+|rowspan="3"|Should not be used: [https://github.com/Intel-Media-SDK/MediaSDK/issues/352 #352]
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/scd/asc_genx_hsw_isa.cpp asc_genx_hsw_isa.cpp]
+|not published
+|HSW
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/scd/asc_genx_skl_isa.cpp asc_genx_skl_isa.cpp]
+|not published
+|SKL, KBL, CFL, BXT, GLK
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/shared/asc/include/genx_scd_bdw_isa.h genx_scd_bdw_isa.h]
+[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/shared/asc/src/genx_scd_bdw_isa.cpp genx_scd_bdw_isa.cpp]
+|not published
+|BDW
+|rowspan="4"|Resizing kernel, does direct subsampling of any size to 128x64 of luma layer
+|rowspan="4"|Used if one of the following conditions is met:
+* Media SDK VPP is configured with mfxExtVPPDeinterlacing::Mode = MFX_DEINTERLACING_ADVANCED_SCD
+* Media SDK VPP is configured with mfxExtVppMctf
+* Media SDK AVC encoder uses External BRC with SCD (via mfxExtBRC)
+* Media SDK AVC encoders use adaptive LTR configured via mfxExtCodingOption3::ExtBrcAdaptiveLTR
+
+Need to move these kernels to the single location (_studio/mfx_lib/genx): [https://github.com/Intel-Media-SDK/MediaSDK/issues/352 #353]
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/shared/asc/include/genx_scd_bxt_isa.h genx_scd_bxt_isa.h]
+[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/shared/asc/src/genx_scd_bxt_isa.cpp genx_scd_bxt_isa.cpp]
+|not published
+|BXT
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/shared/asc/include/genx_scd_cnl_isa.h genx_scd_cnl_isa.h]
+[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/shared/asc/src/genx_scd_cnl_isa.cpp genx_scd_cnl_isa.cpp]
+|not published
+|CNL
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/shared/asc/include/genx_scd_skl_isa.h genx_scd_skl_isa.h]
+[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/shared/asc/src/genx_scd_skl_isa.cpp genx_scd_skl_isa.cpp]
+|not published
+|SKL, KBL, CFL, GLK
+|}
+
+=Runtime prerequisites=
+
+Listed binary kernels require cmrt library (igfxcmrt64.so) installed and correctly running on the system to be able to run properly. This library can be build and installed along with [https://github.com/intel/media-driver media-driver].
+
+=Disable binary kernels at compile time=
+
+At the moment there is no way to disable binary kernels support at compile time.
