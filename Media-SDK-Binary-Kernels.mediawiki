@@ -130,20 +130,6 @@ Kernel configuration options exposed in MediaSDK uAPI:
 |not published
 |SKL, KBL, CFL, BXT, GLK
 |-
-|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/scd/asc_genx_bdw_isa.cpp asc_genx_bdw_isa.cpp]
-|not published
-|BDW
-|rowspan="3"|Resizing kernel, does direct subsampling of any size to any size
-|rowspan="3"|Should not be used: [https://github.com/Intel-Media-SDK/MediaSDK/issues/352 #352]
-|-
-|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/scd/asc_genx_hsw_isa.cpp asc_genx_hsw_isa.cpp]
-|not published
-|HSW
-|-
-|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/scd/asc_genx_skl_isa.cpp asc_genx_skl_isa.cpp]
-|not published
-|SKL, KBL, CFL, BXT, GLK
-|-
 |[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/shared/asc/include/genx_scd_bdw_isa.h genx_scd_bdw_isa.h]
 [https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/shared/asc/src/genx_scd_bdw_isa.cpp genx_scd_bdw_isa.cpp]
 |not published
