@@ -1,5 +1,3 @@
-# Build Media SDK on Ubuntu Server 18.04
-
 *This build documentation was tested under clear Ubuntu Server 18.04 (with gcc-7.3.0 and gcc-8.1.0 compilers) but it should work on another OS distributions with various versions of gcc.*
 
 ## Prepare environment and dependencies
