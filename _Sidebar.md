@@ -1,6 +1,6 @@
 - [[Home]]
     - Building Media SDK
-        - [[Build Media SDK on Ubuntu Server 18.04]]
+        - [[Build Media SDK on Ubuntu]]
     - Additional information
         - [[Intel Graphics Support in Linux Kernels]]
         - [[Media SDK Binary Kernels]]
