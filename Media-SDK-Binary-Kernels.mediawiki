@@ -91,7 +91,7 @@ Kernel configuration options exposed in MediaSDK uAPI:
 * System memory I/O with mfxInitParam::GPUCopy = MFX_GPUCOPY_ON:
 ** For video <> system memory transfrer
 ** For BXT, KBL, CFL, GLK (excluding SKL) to support 10-bit color formats (performs copy and shift operation)
-** For Jpeg ARGB support performing RGB<->BGR conversion
+** For Jpeg ARGB support performing RGB <-> BGR conversion
 * Media SDK VPP is configured with mfxExtVPPMirroring::Type = MFX_MIRRORING_HORIZONTAL
 Kernel configuration options exposed in MediaSDK uAPI:
 * mfxFrameInfo::Shift (for 10-bit support - for system memory I/O as an option to get data in LSB instead of MSB defined by HW
