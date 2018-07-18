@@ -1,4 +1,4 @@
-*This build documentation was tested under clear Ubuntu Server 18.04 (with gcc-7.3.0 and gcc-8.1.0 compilers) but it should work on another OS distributions with various versions of gcc.*
+*This build documentation was tested under clear Ubuntu Server 18.04 (with gcc-7.3.0, gcc-8.1.0 and clang-6.0 compilers) but it should work on another OS distributions with various versions of gcc and clang.*
 
 ## Prepare environment and dependencies
 ### Install all required common packages:
@@ -63,6 +63,15 @@ make
 >Use following command to speed up the build: `make -j12` where 12 - is number of cores on your host
 
 After that you will have all Media SDK binaries in the folder `build`.
+
+### In case of clang building
+In addition to all previous steps install clang and configure cmake to use clang during the build:
+```sh
+sudo apt-get install clang-6.0
+mkdir build && cd build
+cmake .. -DCMAKE_C_COMPILER=clang-6.0 -DCMAKE_CXX_COMPILER=clang++-6.0
+make
+```
 
 ### If you want to install Media SDK on your host run:
 ```sh
