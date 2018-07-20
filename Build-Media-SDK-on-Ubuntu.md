@@ -14,9 +14,9 @@ sudo apt-get install meson libdrm-dev automake
 #Take the recommended working version libva: https://github.com/intel/libva/releases/tag/2.1.1.pre1-20180601
 #For that do the following:
 git clone https://github.com/intel/libva.git
+cd libva
 git checkout tags/2.1.1.pre1-20180601
 
-cd libva
 meson build
 ninja -C build
 
