@@ -165,4 +165,4 @@ Listed binary kernels require cmrt library (igfxcmrt64.so) installed and correct
 
 To disable binary kernels at compile time, configure Media SDK build with the option -DMFX_ENABLE_KERNELS=OFF, i.e.:
  cmake -DMFX_ENABLE_KERNELS=OFF /path/to/mediasdk
-
+This will help to significantly reduce Media SDK library footprint on the system.
