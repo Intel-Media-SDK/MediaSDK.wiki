@@ -46,7 +46,7 @@ perspective:
 
     ![submit](./Multi-Frame-Encode(MFE)/MFE_architecture/submit.jpg)
 
--   Encoder submit buffers to driver UMD. Standard [VAAPI](https://github.com/intel/libva) calling
+-   Encoder submit buffers to [driver UMD](https://github.com/intel/intel-vaapi-driver). Standard [VAAPI](https://github.com/intel/libva) calling
     sequence:
 
     -   vaBeginPicture
@@ -55,7 +55,7 @@ perspective:
 
     -   vaEndPicture.
 
--   Driver UMD prepares and submit batch buffer for execution on HW at
+-   [Driver UMD](https://github.com/intel/intel-vaapi-driver) prepares and submit batch buffer for execution on HW at
     vaEndPicture call.
 
 4.  Encoder proceed to synchronization step(see synchronization chapter
