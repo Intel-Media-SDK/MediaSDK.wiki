@@ -44,7 +44,7 @@ perspective:
     -   Additional non pixel video memory control buffers: MBQP map,
         Intra/Skip map.
 
-> ![submit](./Multi-Frame-Encode(MFE)/MFE_architecture/submit.jpg)
+    ![submit](./Multi-Frame-Encode(MFE)/MFE_architecture/submit.jpg)
 
 -   Encoder submit buffers to driver UMD. Standard VAAPI calling
     sequence:
