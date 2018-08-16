@@ -103,12 +103,12 @@ functional objects:
 -   User plugin - provides capability to user implement own processing
     function(CPU, OpenCL, etc) integrated with Media SDK APIs.
 
--   Core - provides service functions(copy, memory mapping, memory
+-   [Core](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/shared/src/libmfx_core_vaapi.cpp) - provides service functions(copy, memory mapping, memory
     sharing, object sharing) for components and interfaces between
     external and internal components for memory allocation and
     sharing(allocators and devices).
 
--   Scheduler - thread and task allocation, execution, managing task
+-   [Scheduler](https://github.com/Intel-Media-SDK/MediaSDK/tree/master/_studio/mfx_lib/scheduler) - thread and task allocation, execution, managing task
     queue, execution order, synchronization, etc.
 
 ###### Figure 4. Media SDK session architecture.
@@ -118,7 +118,7 @@ functional objects:
 Joining sessions
 ----------------
 
-Joining sessions will create link between sessions and remove scheduler
+[Joining sessions](https://github.com/Intel-Media-SDK/MediaSDK/blob/9c8280ecac86f455ab9716ab372dca3e831df2ee/api/include/mfxsession.h#L38) will create link between sessions and remove scheduler
 object from child session, thus core objects are able to share resources
 between different instances of components and allocators, manage thread
 and task scheduler within one scheduler object.
