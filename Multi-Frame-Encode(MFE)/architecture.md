@@ -90,7 +90,7 @@ Media SDK session overview
 
  
 
-Media SDK session represent an object that shares access for high level
+[Media SDK session](https://github.com/Intel-Media-SDK/MediaSDK/blob/9c8280ecac86f455ab9716ab372dca3e831df2ee/api/include/mfxsession.h#L30) represent an object that shares access for high level
 functional objects:
 
 -   Decoder - provides decoding capabilities
@@ -157,35 +157,6 @@ Removing dedicated thread dependency solving this issue, thus even with
 Joined session scenario all encoders working using own threads(free
 threads from common pull). This actual for legacy Encode, FEI Encode,
 Enc and Pre-Enc paths.
-
-Thread allocation change
-------------------------
-
-Current scheduler architecture assume all task within scheduler running
-at common thread pull being allocated as number of logical processors.
-This works good and helps to decrease number of threads in single
-session scenario with big async\_depth where threads can be reused for
-different components, e.g assume decoder-\>VPP-\>plugin-\>encode, where
-each component have async\_depth 5, total amount of tasks equal 20 works
-at 8 threads. But many other workloads have either thread allocation
-overhead or miss, confusing customers or even decreasing performance: 
-
--   Single session, single component per session, e.g. encoder only in
-    low delay scenario: 8 threads used instead of 1.
-
--   Multi session(density) transcoding where async_depth not used to
-    increase/improve scalability and concurrency for different
-    components, but concurrency reached through multiple streams
-    transcoding, 1 thread per component is enough, so in workload
-    decode-\>vpp-\>encode 3 threads is enough, but 8 used instead.
-
--   Finally with MFE workload(and non MFE joined sessions) requires at
-    least 1 thread per component, e.g. with minimalistic N:N pipeline
-     example 4 decode, 4 encode, 4 VPP we need 12 threads to run
-    concurrently without an issue.
-
-Solution: redesign scheduler to allocate threads by request from
-components during component initialization.
 
 MSDK/Driver task synchronization changes
 ----------------------------------------
