@@ -118,7 +118,7 @@ functional objects:
 Joining sessions
 ----------------
 
-[Joining sessions](https://github.com/Intel-Media-SDK/MediaSDK/blob/9c8280ecac86f455ab9716ab372dca3e831df2ee/api/include/mfxsession.h#L38) will create link between sessions and remove scheduler
+[Joining sessions](https://github.com/Intel-Media-SDK/MediaSDK/blob/9c8280ecac86f455ab9716ab372dca3e831df2ee/_studio/mfx_lib/shared/src/libmfxsw_session.cpp#L26) will create link between sessions and remove scheduler
 object from child session, thus core objects are able to share resources
 between different instances of components and allocators, manage thread
 and task scheduler within one scheduler object.
