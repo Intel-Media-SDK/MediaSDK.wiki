@@ -181,8 +181,7 @@ Inter-session layer concept.
 
 [Inter session(ISL)](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/shared/src/mfx_mfe_adapter.cpp) layer introduced as an object shared between
 different encoders and accessed from [\"VA layer\"](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/shared/src/mfx_h264_encode_vaapi.cpp) encoder part. Major
-feature in combination with MFE
-[VAAPI](https://github.com/intel/libva) is
+feature in combination with [MFE VAAPI](https://github.com/intel/libva/pull/112) is
 that single frame execution of VA layer not changed.  ISL introducing
 capabilities for:
 
