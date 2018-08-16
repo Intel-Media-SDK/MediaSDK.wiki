@@ -5,3 +5,5 @@
     - Additional information
         - [[Intel Graphics Support in Linux Kernels]]
         - [[Media SDK Binary Kernels]]
+    - Multi-Frame Encode
+        - [[overview]]
