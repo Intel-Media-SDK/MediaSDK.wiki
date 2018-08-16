@@ -26,7 +26,7 @@ perspective:
     part.\
     ![tts](./Multi-Frame-Encode(MFE)/MFE_architecture/tts.jpg)![det](./Multi-Frame-Encode(MFE)/MFE_architecture/det.jpg)
 
-3.  VA Layer Encoder prepare and submit buffers for driver:\
+3.  [VA Layer Encoder](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/shared/src/mfx_h264_encode_vaapi.cpp) prepare and submit buffers for driver:\
     ![prepare](./Multi-Frame-Encode(MFE)/MFE_architecture/prepare.jpg)
 
     -   Pixel buffers: raw, reconstructed surfaces, downscaled surfaces
