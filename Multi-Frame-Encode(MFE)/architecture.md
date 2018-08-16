@@ -46,7 +46,7 @@ perspective:
 
     ![submit](./Multi-Frame-Encode(MFE)/MFE_architecture/submit.jpg)
 
--   Encoder submit buffers to driver UMD. Standard VAAPI calling
+-   Encoder submit buffers to driver UMD. Standard [VAAPI](https://github.com/intel/libva) calling
     sequence:
 
     -   vaBeginPicture
@@ -190,7 +190,7 @@ components during component initialization.
 MSDK/Driver task synchronization changes
 ----------------------------------------
 
-VAAPI: synchronization changed from vaSyncSurface to vaMapBuffer in
+[VAAPI](https://github.com/intel/libva): synchronization changed from vaSyncSurface to vaMapBuffer in
 encoder, to change synchronization target from input surface to
 bitstream - this will help to resolve:
 
@@ -211,7 +211,7 @@ Inter-session layer concept.
 Inter session(ISL) layer introduced as an object shared between
 different encoders and accessed from \"VA layer\" encoder part. Major
 feature in combination with MFE
-VAAPI is
+[VAAPI](https://github.com/intel/libva) is
 that single frame execution of VA layer not changed.  ISL introducing
 capabilities for:
 
@@ -229,9 +229,8 @@ capabilities for:
 In MFE workload preparation step combines preparation and submission
 step described in part 3 of ingle frame encoder
 pipeline,
-including VAAPI function calls, but real submission moved to ISL
-exercising MFE
-VAAPI.
+including [VAAPI](https://github.com/intel/libva) function calls, but real submission moved to ISL
+exercising [MFE VAAPI](https://github.com/intel/libva/pull/112).
 Preparation is done for each encoder involved into MFE pipeline
 separately. So each encoder using it\'s own Encode VAContext prepare
 buffers and call vaBeginPicture, vaRenderPicture and vaEndPicture
