@@ -7,3 +7,4 @@
         - [[Media SDK Binary Kernels]]
     - Multi-Frame Encode
         - [[overview]]
+        - [[architecture]]
