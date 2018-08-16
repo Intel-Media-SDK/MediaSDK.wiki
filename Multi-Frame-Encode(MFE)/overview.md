@@ -72,7 +72,7 @@ Problem Statement
 ###### Figure 1. wavefront dependency
 
 
-![wavefront dependency](overview\thread_dispatching.jpg)
+![wavefront dependency]("Multi-Frame-Encode(MFE)\overview\thread_dispatching.jpg")
 
 -   thread dispatching - the overhead for thread dispatching is pretty
     high comparing to one macroblock 
