@@ -1,51 +1,6 @@
 Overview
 ========
 
--   [Before review](#Overview-Beforereview)
-
--   [HW and algorithms limitations
-    overview](#Overview-HWandalgorithmslimitationsover)
-
-    -   [Problem Statement](#Overview-ProblemStatement)
-
-        -   [Figure 1. wavefront
-            dependency](#Overview-Figure1.wavefrontdependency)
-
-    -   [VME utilization  ](#Overview-VMEutilization)
-
-        -   [Figure 2: MBs per Wavefront in single
-            frame](#Overview-Figure2:MBsperWavefrontinsingl)
-
-        -   [Figure 3. VME utilization at different
-            SKUs.](#Overview-Figure3.VMEutilizationatdiffer)
-
-        -   [Figure 4. VME utilization
-            result.](#Overview-Figure4.VMEutilizationresult.)
-
-    -   [System utilization](#Overview-Systemutilization)
-
-        -   [Figure 5. System utilization bound by EU
-            array.](#Overview-Figure5.Systemutilizationbound)
-
--   [Multi-frame encode concept](#Overview-Multi-frameencodeconcept)
-
-    -   [Figure 6. MFE Encode kernel
-        concept](#Overview-Figure6.MFEEncodekernelconcept)
-
-    <!-- -->
-
-    -   [VME utilization
-        improvement](#Overview-VMEutilizationimprovement)
-
-        -   [Figure 7. VME utilization
-            improvement.](#Overview-Figure7.VMEutilizationimprovem)
-
-    -   [System utilization
-        improvement](#Overview-Systemutilizationimprovement)
-
-        -   [Figure 8. System utilization
-            improvement.](#Overview-Figure8.Systemutilizationimpro)
-
 HW and algorithms limitations overview
 ======================================
 
