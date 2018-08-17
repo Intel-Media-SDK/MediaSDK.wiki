@@ -8,3 +8,4 @@
     - Multi-Frame Encode
         - [[MFE Overview]]
         - [[MFE Architecture]]
+        - [[MFE API]]
