@@ -148,7 +148,6 @@ Frame Management
 *Description*
 
   Used by application on Initialization and per frame basis to either:
-
     -   When passed to MFXVideoENCODE\_Init or MFXVideoENC\_Init timeout
         will be used for all frames in current stream(session).
 
