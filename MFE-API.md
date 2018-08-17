@@ -34,18 +34,18 @@ child) existing API.
 
 *Restrictions*
 
-> MFXVideoCORE\_SetHandle have to be called before this call for both
-> parent and child session with the same handle and handle type for MFE.
->
-> Child session can\'t be joined to parent session after components were
-> initialized, this limitation related to architecture: scheduler of
-> child session will be destroyed, so when components are initialized
-> they require scheduler to allocate threads associated with component,
-> once scheduler removed - threads being de-allocated. 
->
-> Number of joined sessions does not affect number of frames except case
-> when number of session is less than number of possible frames to
-> combine.
+  MFXVideoCORE\_SetHandle have to be called before this call for both
+  parent and child session with the same handle and handle type for MFE.
+
+  Child session can\'t be joined to parent session after components were
+  initialized, this limitation related to architecture: scheduler of
+  child session will be destroyed, so when components are initialized
+  they require scheduler to allocate threads associated with component,
+  once scheduler removed - threads being de-allocated. 
+
+  Number of joined sessions does not affect number of frames except case
+  when number of session is less than number of possible frames to
+  combine.
 
 Encoder initialization changes
 ==============================
@@ -55,7 +55,7 @@ Extended buffers added:
 mfxExtMultiFrameParams
 ----------------------
 
-> *Definition:*
+  *Definition:*
 >
 > typedef struct {
 >
@@ -69,39 +69,35 @@ mfxExtMultiFrameParams
 >
 > } mfxExtMultiFrameParams;
 >
-> *Description:*
->
-> This structure used to query supported parameters for MFE operation
-> and encoder initialization parameters.
->
-> MFXVideoENCODE\_Query or MFXVideoENC\_Query function reports maximum
-> number of frames supported for particular codec into MaxNumFrames and
-> supported MFEMode.
->
-> MFXVideoENCODE\_Init or MFXVideoENC\_Init function enables maximum
-> number of frames to be used in all encoder sessions joined together
-> according to MaxNumFrames and MFEMode enabled.
->
-> *Members:*
+  *Description:*
+ 
+  This structure used to query supported parameters for MFE operation
+  and encoder initialization parameters.
+ 
+  MFXVideoENCODE\_Query or MFXVideoENC\_Query function reports maximum
+  number of frames supported for particular codec into MaxNumFrames and
+  supported MFEMode.
+ 
+  MFXVideoENCODE\_Init or MFXVideoENC\_Init function enables maximum
+  number of frames to be used in all encoder sessions joined together
+  according to MaxNumFrames and MFEMode enabled.
+
+  *Members:*
 >
 > Mode - Multi frame encode scheduling
 > mode.
 >
 > MaxNumFrames - maximum number of frames to be used in MFE pipeline.  
->
-> *Limitations:*
->
-> Each encoder joined for MFE workload have to enable the same MFE mode
-> and MaxNumFrames, as they share the same ISL which use those parameters to perform scheduling.
->
-> MaxNumFrames returned from query will depend on platform, codec, as
-> well as can depend on resolution and other parameters, returned value
-> will be aligned with assumption all encoders are running with the same
-> parameters as current encoder.
->
-> **This can be improved??** to change or add \"How Many Frames left\",
-> but this will depend on already joined sessions, so MSDK leverage
-> ISL on number of frames it can combine together. 
+
+  *Limitations:*
+ 
+  Each encoder joined for MFE workload have to enable the same MFE mode
+  and MaxNumFrames, as they share the same ISL which use those parameters to perform scheduling.
+ 
+  MaxNumFrames returned from query will depend on platform, codec, as
+  well as can depend on resolution and other parameters, returned value
+  will be aligned with assumption all encoders are running with the same
+  parameters as current encoder.
 
 Multi Frame Encode Scheduling Modes
 -----------------------------------
@@ -116,9 +112,9 @@ Multi Frame Encode Scheduling Modes
 >     MFX\_MF\_MANUAL = 3,
 >
 > };
->
-> *Entries:*
->
+
+  *Entries:*
+ 
 > MFX\_MF\_DEFAULT - Media SDK decide what operation mode to choose.
 >
 > MFX\_MF\_AUTO - Automatic, Media SDK decide what and how many frames
@@ -153,7 +149,7 @@ New structure added
 
 *Description*
 
-> Used by application on Initialization and per frame basis to either:
+  Used by application on Initialization and per frame basis to either:
 
 -   -   When passed to MFXVideoENCODE\_Init or MFXVideoENC\_Init timeout
         will be used for all frames in current stream(session).
