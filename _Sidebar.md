@@ -6,5 +6,5 @@
         - [[Intel Graphics Support in Linux Kernels]]
         - [[Media SDK Binary Kernels]]
     - Multi-Frame Encode
-        - [[overview]]
-        - [[architecture]]
+        - [[MFE Overview]]
+        - [[MFE Architecture]]
