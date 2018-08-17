@@ -101,7 +101,7 @@ mfxExtMultiFrameParams
 
 Multi Frame Encode Scheduling Modes
 -----------------------------------
-
+*Definition:*
 > /\* Multi Frame Encode Mode \*/\
 > enum {\
 >     MFX\_MF\_DEFAULT = 0,
@@ -130,8 +130,6 @@ Multi Frame Encode Scheduling Modes
 Frame Management
 ================
 
-New structure added
-
 *Definition:*
 
 > typedef struct {
@@ -151,11 +149,10 @@ New structure added
 
   Used by application on Initialization and per frame basis to either:
 
--   -   When passed to MFXVideoENCODE\_Init or MFXVideoENC\_Init timeout
+    -   When passed to MFXVideoENCODE\_Init or MFXVideoENC\_Init timeout
         will be used for all frames in current stream(session).
 
-    -   When passed to MFXVideoENCODE\_EncodeFrameAsync or
-        MFXVideoENC\_ProcessFrameAsync - used as per frame management
+    -   When passed to MFXVideoENCODE\_EncodeFrameAsync - used as per frame management
         control over MFE submission.
 
 *Members:*
