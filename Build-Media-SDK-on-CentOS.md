@@ -38,7 +38,7 @@ sudo yum install gtest gtest-devel libpciaccess libpciaccess-devel
 ```
 Packages needed for `rotate_opencl plugin`:
 ```sh
-sudo yum install ocl-icd ocl-icd-dev
+sudo yum install ocl-icd ocl-icd-devel
 
 #Compile OpenCL from these cources: https://github.com/intel/compute-runtime/releases/tag/18.24.10921
 #By using these instructions: https://github.com/intel/compute-runtime/blob/master/documentation/BUILD_Centos.md
