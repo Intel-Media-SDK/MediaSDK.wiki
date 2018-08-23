@@ -79,7 +79,7 @@ synchronization, event or polling based synchronization.
 Blocking synchronization is implemented in Linux stack and based on
 synchronization by resource (for encoder input surface). Dedicated
 encoder thread is blocked for an execution until task is ready, then returns
-control over thread back to a scheduler.
+control over a thread back to a scheduler.
 
 ###### Figure 2. Blocking synchronization design
 
@@ -90,7 +90,7 @@ Media SDK session overview
 
  
 
-[Media SDK session](https://github.com/Intel-Media-SDK/MediaSDK/blob/9c8280ecac86f455ab9716ab372dca3e831df2ee/api/include/mfxsession.h#L30) represent an object that shares access for high level
+[Media SDK session](https://github.com/Intel-Media-SDK/MediaSDK/blob/9c8280ecac86f455ab9716ab372dca3e831df2ee/api/include/mfxsession.h#L30) represents an object that shares access for high level
 functional objects:
 
 -   Decoder - provides decoding capabilities
@@ -100,8 +100,8 @@ functional objects:
 -   VPP - provides video processing capabilities(DI, DN, Scale, FRC,
     CSC, etc.)
 
--   User plugin - provides capability to user implement own processing
-    function(CPU, OpenCL, etc) integrated with Media SDK APIs.
+-   User plugin - provides user with capability to implement it's own processing
+    function(CPU, OpenCL, etc), integrated with Media SDK APIs.
 
 -   [Core](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/shared/src/libmfx_core_vaapi.cpp) - provides service functions(copy, memory mapping, memory
     sharing, object sharing) for components and interfaces between
