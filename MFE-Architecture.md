@@ -141,22 +141,22 @@ Encoder dedicated thread change
 
 In joined sessions scenario there is only one scheduler for all
 encoders. Dedicated thread together with blocking synchronization
-architecture leading to:
+architecture leads to following:
 
--   Dedicated thread blocked on waiting for task readiness, so can\'t
-    submit new task before previous finished.
+-   Dedicated thread is blocked on waiting for a task readiness, so it can\'t
+    submit a new task before previous is finished.
 
--   All encoder submissions are serialized, so no submission
+-   All encoder submissions are serialized, so there is no
     concurrency, as a result no ENC/PAK concurrency between different
     encoders.
 
--   Multi-frame scenario can\'t work as no ability to submit several
+-   Multi-frame scenario is not working due there is no ability to submit several
     frames from different encoders, working in one thread.
 
-Removing dedicated thread dependency solving this issue, thus even with
-Joined session scenario all encoders working using own threads(free
-threads from common pull). This actual for legacy Encode, FEI Encode,
-Enc and Pre-Enc paths. Currently most of Media SDK components do not work in dedicated thread
+Removing dedicated thread dependency solves this issue, thus even with
+Joined session scenario all encoders work using their own threads(free
+threads from common pull). This is actual for legacy Encode, FEI Encode,
+Enc and Pre-Enc paths. Currently, most of Media SDK components do not work in dedicated thread
 
 MSDK/Driver task synchronization changes
 ----------------------------------------
