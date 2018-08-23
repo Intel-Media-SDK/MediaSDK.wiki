@@ -63,9 +63,9 @@ perspective:
     (bitstream or FEI output).\
     ![wfr](./Multi-Frame-Encode(MFE)/MFE_architecture/wfr.jpg)
 
-5.  Scheduler return control to application in
+5.  Scheduler returns control to an application in
     MFXVideoCORE\_SyncOperation and output data can be used by
-    application.\
+    an application.\
     ![soat](./Multi-Frame-Encode(MFE)/MFE_architecture/soat.jpg)
 
 Synchronization
@@ -76,10 +76,10 @@ synchronization, event or polling based synchronization.
 
 ### Blocking synchronization
 
-Blocking synchronization implemented in linux stack and based on
+Blocking synchronization is implemented in Linux stack and based on
 synchronization by resource (for encoder input surface). Dedicated
-encoder thread is blocked for execution until task is ready, then return
-control over thread back to scheduler.
+encoder thread is blocked for an execution until task is ready, then returns
+control over thread back to a scheduler.
 
 ###### Figure 2. Blocking synchronization design
 
