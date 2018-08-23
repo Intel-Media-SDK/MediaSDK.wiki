@@ -24,7 +24,6 @@ make
 
 #To install it on your system:
 sudo make install
-export PKG_CONFIG_PATH=${PKG_CONFIG_PATH}:/usr/local/lib/pkgconfig
 ```
 
 ### *[Optional]* In addition you can build and install some optional dependencies:
@@ -57,6 +56,8 @@ cd msdk
 ### Configure and build Media SDK install 
 *Use cmake version 2.8.5 or later*
 ```sh
+scl enable devtoolset-6 bash
+export PKG_CONFIG_PATH=${PKG_CONFIG_PATH}:/usr/local/lib/pkgconfig
 mkdir build && cd build
 cmake ..
 make
