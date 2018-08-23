@@ -13,16 +13,16 @@ Single frame architecture and code flow is almost the same for legacy
 encode and FEI from execution and MSDK\<-\>driver communication
 perspective:
 
-1.  Media SDK receive frame for processing(pre-ENC/ENC/ENCODE) from
-    application in synchronous part(application thread), verify
-    parameters and prepare scheduler task for execution via either:\
+1.  Media SDK receives frame for processing(pre-ENC/ENC/ENCODE) from
+    application in synchronous part(application thread), verifies
+    parameters and prepares scheduler task for execution via either:\
     ![efa](./Multi-Frame-Encode(MFE)/MFE_architecture/efa.jpg)
 
     -   MFXVideoENCODE\_EncodeFrameAsync - legacy encode, FEI encode.
 
 2.  Scheduler checks task dependencies like reordered frames tasks and
     if dependencies are resolved for this task and thread 0(dedicated
-    thread) is free, assigns task for execution and start asynchronous
+    thread) is free, assigns task for execution and starts asynchronous
     part.\
     ![tts](./Multi-Frame-Encode(MFE)/MFE_architecture/tts.jpg)![det](./Multi-Frame-Encode(MFE)/MFE_architecture/det.jpg)
 
