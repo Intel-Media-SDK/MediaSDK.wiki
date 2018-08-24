@@ -221,11 +221,11 @@ Introduces case with 4 parallel streams running in MFE auto mode with
 maximum 4 frames allowed for submission, the normal flow can be
 described as following:
 
-1.  Each Thread/Session/Stream after frame preparation in VA layer call
-    ISL layer, taking control over it locking control mutex, ISL layer
-    check if there are enough frames to submit, if not, current thread
-    release control over ISL to other threads unlocking control mutex
-    and wait for either timeout or submission condition resolved.
+1.  After preparing frames in VA layer, each Thread/Session/Stream calls an
+    ISL layer, taking control over it by locking control mutex; ISL layer
+    checks if there are enough number of frames for submission,if not, current thread
+    releases control over ISL to other threads by unlocking control mutex
+    and waits either for a timeout to happen or for a submission condition to be satisfied.
 
 2.  Thread 4 submits frames to UMD and signal submission condition
     resolved to other threads waiting on condition.
