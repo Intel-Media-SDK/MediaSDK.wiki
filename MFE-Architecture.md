@@ -197,25 +197,24 @@ that single frame execution of VA layer is not changed.  ISL provides capabilit
 ### Frames Preparation
 
 In MFE workload preparation step combines preparation and submission
-step described in part 3 of ingle frame encoder
+steps, described in part 3 of single frame encoder
 pipeline,
 including [VAAPI](https://github.com/intel/libva) function calls, but real submission moved to ISL
 exercising [MFE VAAPI](https://github.com/intel/libva/pull/112).
-Preparation is done for each encoder involved into MFE pipeline
-separately. So each encoder using it\'s own Encode VAContext prepare
-buffers and call vaBeginPicture, vaRenderPicture and vaEndPicture
-sequence, after that proceed into ISL layer.
+Preparation is done separately for each encoder, involved into MFE pipeline. So each encoder uses it\'s own Encode VAContext prepares
+buffers and calls vaBeginPicture, vaRenderPicture and vaEndPicture
+sequence, after that proceeds into ISL layer.
 
 ### Frames Submission
 
-Submission responsibility moved from VA layer to ISL in MFE pipeline and
+Submission responsibility is moved from VA layer to ISL in MFE pipeline and
 performed by vaMFSubmit call.
 
 ### Frames Collection
 
-Frames collection performed in ISL layer, this is the most functionally
-complex part of MFE pipeline performing frames and threads management.
-Below diagrams showing several scenarios of ISL behavior in different
+Frames collection is performed in ISL layer, this is the most functionally
+complex part of MFE pipeline, performing frames and threads management.
+Below are diagrams, demonstrating several scenarios of ISL behavior in different
 situations.
 
 #### Smooth buffering with number of sessions equal to number of frames allowed. 
