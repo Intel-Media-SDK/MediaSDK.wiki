@@ -9,9 +9,7 @@ App-Media SDK-Driver stack submission data flow
 
 ![submission flow](./Multi-Frame-Encode(MFE)/MFE_architecture/submission_flow.jpg)
 
-Single frame architecture and code flow is almost the same for legacy
-encode and FEI from execution and MSDK\<-\>driver communication
-perspective:
+With a view of execution and MSDK\<-\>driver communication, single frame architecture and code flow is almost the same for legacy encode and FEI:
 
 1.  Media SDK receives frame for processing(pre-ENC/ENC/ENCODE) from
     application in synchronous part(application thread), verifies
