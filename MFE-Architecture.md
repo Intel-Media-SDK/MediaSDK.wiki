@@ -217,20 +217,20 @@ situations.
 
 #### Smooth buffering with number of sessions equal to number of frames allowed. 
 
-Introduces case with 4 parallel streams running in MFE auto mode with
+Introduces case with 4 parallel streams, running in MFE auto mode with
 maximum 4 frames allowed for submission, the normal flow can be
 described as following:
 
 1.  After preparing frames in VA layer, each Thread/Session/Stream calls an
-    ISL layer, taking control over it by locking control mutex; ISL layer
-    checks if there are enough number of frames for submission,if not, current thread
+    ISL layer and takes control over it by locking a control mutex; ISL layer
+    checks, if there are frames,enough to submit, and if not, current thread
     releases control over ISL to other threads by unlocking control mutex
     and waits either for a timeout to happen or for a submission condition to be satisfied.
 
-2.  Thread 4 submits frames to UMD and signal submission condition
-    resolved to other threads waiting on condition.
+2.  Thread 4 submits frames to UMD and signals that submission condition
+    is resolved to other threads, waiting on condition.
 
-3.  All threads go to synchronization stage performed separately at each
+3.  All threads go to synchronization stage, performed separately at each
     encode VAContext.
 
 ###### Figure 7. Smooth Frame Buffering 
@@ -239,21 +239,21 @@ described as following:
 
 #### Timeout example. 
 
-This example shows how particular encoding latency constrains achieved
+This example shows how particular encoding latency constraints achieved
 in MFE architecture.\
-Introduces case with 4 parallel streams running in MFE auto mode with
+Introduces case with 4 parallel streams, running in MFE auto mode with
 maximum 4 frames allowed for submission, flow can be described as
 following:
 
-1.  Session/thread/stream 1, 2 and 3 had submitted frames and wait for
-    either submission or timeout
+1.  Session/thread/stream 1, 2 and 3 have submitted frames and are waiting for
+    either submission or timeout to happen
 
-2.  Session/thread/stream 1 had reached specified timeout(for example 30
+2.  Session/thread/stream 1 has reached specified timeout(for example 30
     fps stream has a requirement to achieve 33 ms sync-to-sync latency,
-    so timeout set in range 1-33 ms depending on frame submission time)
-    took control over ISL and submitted 3 frames.
+    so timeout is set in range 1-33 ms, depending on frame submission time),
+    takes control over ISL and submits 3 frames.
 
-3.  Session 4 frame has arrived late and go to next submission.
+3.  Session fourth frame has arrived late and goes to next submission.
 
 ###### Figure 8. Frame buffering with reached timeout.
 
