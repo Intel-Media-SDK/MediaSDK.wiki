@@ -161,18 +161,18 @@ Enc and Pre-Enc paths. Currently, most of Media SDK components do not work in de
 MSDK/Driver task synchronization changes
 ----------------------------------------
 
-[VAAPI](https://github.com/intel/libva): synchronization changed from vaSyncSurface to vaMapBuffer in
+[VAAPI](https://github.com/intel/libva): synchronization has changed from vaSyncSurface to vaMapBuffer in
 encoder, to change synchronization target from input surface to
 bitstream - this will help to resolve:
 
-1.  In scenario where single input shared with multiple encoders,
-    vaSyncSurface will synchronize by latest one, so encoding result for
-    all encoders depend on input and can bring latency problems.
+1.  In a scenario where single input is shared with multiple encoders,
+    vaSyncSurface will synchronize with a latest one, so encoding result for
+    all encoders depends on input and can bring latency problems.
 
-2.  MFE will benefit as single kernel workload utilize all input and
-    bound by biggest one, but PAK is independent and smaller one can
+2.  MFE will benefit as a single kernel workload utilizes all input and
+    is bound by a biggest one, but PAK is independent and smaller one can
     provide result faster, which is not reachable when synchronization
-    done by input surface.
+    is done by an input surface.
 
 Inter-session layer concept.
 ----------------------------
