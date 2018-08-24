@@ -155,8 +155,8 @@ architecture leads to following:
 
 Removing dedicated thread dependency solves this issue, thus even with
 Joined session scenario all encoders work using their own threads(free
-threads from common pull). This is actual for legacy Encode, FEI Encode,
-Enc and Pre-Enc paths. Currently, most of Media SDK components do not work in dedicated thread
+threads from common pull). That is true for legacy Encode, FEI Encode,
+Enc and Pre-Enc paths. Currently, most of Media SDK components do not work in a dedicated thread
 
 MSDK/Driver task synchronization changes
 ----------------------------------------
