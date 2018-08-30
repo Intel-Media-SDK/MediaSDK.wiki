@@ -7,5 +7,5 @@
         - [[Media SDK Binary Kernels]]
     - Multi-Frame Encode
         - [[MFE Overview]]
-        - [[MFE Architecture]]
+        - [[Media SDK MFE Architecture]]
         - [[MFE API]]
