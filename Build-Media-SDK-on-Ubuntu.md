@@ -35,7 +35,7 @@ sudo ninja install
 
 Packages needed for `test_monitor`:
 ```sh
-sudo apt-get install googletest libgtest-dev libgtest-dev libpciaccess0 libpciaccess-dev
+sudo apt-get install googletest libgtest-dev libpciaccess0 libpciaccess-dev
 ```
 Packages needed for `rotate_opencl plugin`:
 ```sh
