@@ -39,10 +39,28 @@ sudo apt-get install googletest libgtest-dev libpciaccess0 libpciaccess-dev
 ```
 Packages needed for `rotate_opencl plugin`:
 ```sh
-sudo apt-get install opencl-headers ocl-icd-dev
+sudo apt-get install opencl-headers ocl-icd-dev ocl-icd-opencl-dev
 
 #Download package from https://github.com/intel/compute-runtime/releases/tag/18.24.10921
 dpkg -i intel-opencl_18.24.10921_amd64.deb
+```
+Packages needed for `wayland`:
+```sh
+sudo apt-get install libffi libffi-dev expat expat-dev
+
+#Install package:
+wget https://wayland.freedesktop.org/releases/wayland-1.8.93.tar.xz
+tar xf wayland-1.8.93.tar.xz
+cd wayland-1.8.93
+./configure --disable-documentation
+make
+make install
+
+```
+Packages needed for `X11`:
+```sh
+sudo apt-get install libX11-dev
+#After that rebuild libva   
 ```
 
 ## Build Media SDK
