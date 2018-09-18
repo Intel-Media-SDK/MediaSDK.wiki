@@ -42,7 +42,28 @@ sudo yum install ocl-icd ocl-icd-devel
 #Compile OpenCL from these cources: https://github.com/intel/compute-runtime/releases/tag/18.24.10921
 #By using these instructions: https://github.com/intel/compute-runtime/blob/master/documentation/BUILD_Centos.md
 sudo rpm -ihv intel-opencl-1.0-0.x86_64-igdrcl.rpm
+
 ```
+Packages needed for `wayland`:
+```sh
+yum install libffi libffi-devel expat expat-devel
+
+#Install package:
+wget https://wayland.freedesktop.org/releases/wayland-1.8.93.tar.xz
+tar xf wayland-1.8.93.tar.xz
+cd wayland-1.8.93
+./configure --disable-documentation
+make
+make install
+
+```
+Packages needed for `X11`:
+```sh
+yum install libX11 libXext libXfixes libGL libGL-devel libX11-devel 
+#After that rebuild libva   
+
+```
+
 
 ## Build Media SDK
 
@@ -74,7 +95,7 @@ After that you will have all Media SDK binaries in the folder `build`.
 ### In case of clang building
 In addition to all previous steps install clang and configure cmake to use clang during the build:
 ```sh
-sudo apt-get install clang-6.0
+yum install clang-6.0
 mkdir build && cd build
 cmake .. -DCMAKE_C_COMPILER=clang-6.0 -DCMAKE_CXX_COMPILER=clang++-6.0
 make
