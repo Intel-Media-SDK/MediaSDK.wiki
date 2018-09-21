@@ -1,0 +1,136 @@
+<h2 class="auto-cursor-target">Current configurations</h2>
+<table>
+  <tbody>
+    <tr>
+      <th>Configuration</th>
+      <th colspan="1">OS</th>
+      <th>CMAKE<span>/configuration</span> options</th>
+      <th>
+        <strong>Flags</strong>
+      </th>
+      <th>Compiler</th>
+      <th colspan="1">Environment</th>
+    </tr>
+    <tr>
+      <td>build-master-branch (post-merge build)</td>
+      <td>
+        <span>CentOS 7.3</span>
+      </td>
+      <td>-DBUILD_ALL=ON -DENABLE_ALL=ON</td>
+      <td>-O2 -Wformat -Wformat-security -Wall -Werror -D_FORTIFY_SOURCE=2 -fstack-protector-strong</td>
+      <td>
+        <span>gcc-6.3.1</span>
+      </td>
+      <td colspan="1">x11, wayland, opencl</td>
+    </tr>
+    <tr>
+      <td colspan="1">
+        <span>build</span>
+      </td>
+      <td colspan="1">CentOS 7.3</td>
+      <td colspan="1">
+        <span>-DBUILD_ALL=ON -DENABLE_ALL=ON</span>
+      </td>
+      <td colspan="1">
+        <span>-O2 -Wformat -Wformat-security -Wall -Werror -D_FORTIFY_SOURCE=2 -fstack-protector-strong</span>
+      </td>
+      <td colspan="1">
+        <span>gcc-6.3.1</span>
+      </td>
+      <td colspan="1">
+        <span>x11, wayland<span>, opencl</span>
+        </span>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">build-api-next</td>
+      <td colspan="1">CentOS 7.3</td>
+      <td colspan="1">-DBUILD_ALL=ON -DENABLE_ALL=ON -DAPI:STRING=latest</td>
+      <td colspan="1">-O2 -Wformat -Wformat-security -Wall -Werror -D_FORTIFY_SOURCE=2 -fstack-protector-strong</td>
+      <td colspan="1">
+        <span>gcc-6.3.1</span>
+      </td>
+      <td colspan="1">
+        <span>x11, wayland<span>, opencl</span>
+        </span>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">build-api-next-defconfig</td>
+      <td colspan="1">CentOS 6.9</td>
+      <td colspan="1">-DAPI:STRING=latest</td>
+      <td colspan="1">-O2 -Wformat -Wformat-security -Wall -Werror -D_FORTIFY_SOURCE=2 -fstack-protector-strong</td>
+      <td colspan="1">
+        <span>gcc-6.3.1</span>
+      </td>
+      <td colspan="1">
+        <p>opencl,no x11, no wayland</p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">build-fastboot</td>
+      <td colspan="1">
+        <span>CentOS 7.3</span>
+      </td>
+      <td colspan="1">-DMFX_CONFIG_FILE=...</td>
+      <td colspan="1">-O2 -Wformat -Wformat-security -Wall -Werror -D_FORTIFY_SOURCE=2 -fstack-protector-strong</td>
+      <td colspan="1">
+        <span>gcc-6.3.1</span>
+      </td>
+      <td colspan="1">x11, wayland, opencl</td>
+    </tr>
+    <tr>
+      <td colspan="1">build-fastboot-gcc-8.1.0</td>
+      <td colspan="1">
+        <span>Ubuntu 18.04</span>
+      </td>
+      <td colspan="1">
+        <span>-DMFX_CONFIG_FILE=...</span>
+      </td>
+      <td colspan="1">-O2 -Wformat -Wformat-security -Wall -Werror -D_FORTIFY_SOURCE=2 -fstack-protector-strong</td>
+      <td colspan="1">
+        <span style="color: rgb(0,0,0);">gcc-8.2</span>
+      </td>
+      <td colspan="1">x11, wayland, opencl</td>
+    </tr>
+    <tr>
+      <td>build-clang-6.0</td>
+      <td>Ubuntu 18.04</td>
+      <td>-DCMAKE_C_COMPILER=clang-6.0 -DCMAKE_CXX_COMPILER=clang++-6.0</td>
+      <td>
+        <br/>
+      </td>
+      <td>
+        <span style="color: rgb(0,0,0);">clang-6.0</span>
+      </td>
+      <td colspan="1">x11, wayland, opencl</td>
+    </tr>
+    <tr>
+      <td colspan="1">build-gcc-8.1.0</td>
+      <td colspan="1">
+        <span>Ubuntu 18.04</span>
+      </td>
+      <td colspan="1">-DBUILD_ALL=ON -DENABLE_ALL=ON</td>
+      <td colspan="1">-O2 -Wformat -Wformat-security -Wall -Werror -D_FORTIFY_SOURCE=2 -fstack-protector-strong</td>
+      <td colspan="1">
+        <span style="color: rgb(0,0,0);">gcc-8.2</span>
+      </td>
+      <td colspan="1">x11, wayland, opencl</td>
+    </tr>
+    <tr>
+      <td colspan="1">build-android</td>
+      <td colspan="1">Android P</td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td colspan="1">clang-6.0</td>
+      <td colspan="1">
+        <br/>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p class="auto-cursor-target">See <a href="https://github.com/Intel-Media-SDK/product-configs/blob/master/conf_linux_public.py">https://github.com/Intel-Media-SDK/product-configs/blob/master/conf_linux_public.py</a> for detailed CI configurations and command lines.</p>
