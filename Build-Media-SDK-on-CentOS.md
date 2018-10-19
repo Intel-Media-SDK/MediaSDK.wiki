@@ -33,7 +33,7 @@ sudo yum install epel-release
 ```
 Packages needed for `test_monitor`:
 ```sh
-sudo yum install gtest gtest-devel libpciaccess libpciaccess-devel
+sudo yum install gtest gtest-devel gmock-devel libpciaccess libpciaccess-devel
 ```
 Packages needed for `rotate_opencl plugin`:
 ```sh
