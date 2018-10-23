@@ -33,7 +33,7 @@ sudo yum install epel-release
 ```
 Packages needed for `test_monitor`:
 ```sh
-sudo yum install gtest gtest-devel gmock-devel libpciaccess libpciaccess-devel
+sudo yum install libpciaccess libpciaccess-devel
 ```
 Packages needed for `rotate_opencl plugin`:
 ```sh
@@ -64,6 +64,22 @@ yum install libX11 libXext libXfixes libGL libGL-devel libX11-devel
 
 ```
 
+
+Packages needed for `Googletest`:
+```sh
+#Version of googletest must be at least 1.7
+
+yum install cmake3
+
+git clone https://github.com/google/googletest
+cd googletest
+mkdir build
+cd ./builld
+cmake3 -DCMAKE_CXX_FLAGS="-fPIC -pthread" ..
+make
+make install
+
+```
 
 ## Build Media SDK
 
