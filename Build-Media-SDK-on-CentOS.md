@@ -12,11 +12,11 @@ sudo yum install libdrm libdrm-devel automake autoconf libtool
 yum install centos-release-scl
 yum install devtoolset-6
 
-#Take the recommended working version libva: https://github.com/intel/libva/releases/tag/2.1.1.pre1-20180601
+#Take the recommended working version libva: https://github.com/intel/libva/releases/tag/2.3.0
 #For that do the following:
 git clone https://github.com/intel/libva.git
 cd libva
-git checkout tags/2.1.1.pre1-20180601
+git checkout tags/2.3.0
 
 scl enable devtoolset-6 bash
 ./autogen.sh
