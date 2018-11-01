@@ -89,7 +89,7 @@ cd msdk
 ```
 
 ### Configure and build Media SDK install 
-*Use cmake version 2.8.5 or later*
+*Use cmake version 3.6.1 or later*
 ```sh
 scl enable devtoolset-6 bash
 export PKG_CONFIG_PATH=${PKG_CONFIG_PATH}:/usr/local/lib/pkgconfig
