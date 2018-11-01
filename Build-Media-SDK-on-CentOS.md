@@ -3,7 +3,7 @@
 ## Prepare environment and dependencies
 ### Install all required common packages:
 ```sh
-sudo yum install git cmake pkgconfig
+sudo yum install git cmake3 pkgconfig
 ```
 
 ### Build and install LibVA and its dependencies:
@@ -69,8 +69,6 @@ Packages needed for `Googletest`:
 ```sh
 #Version of googletest must be at least 1.7
 
-yum install cmake3
-
 git clone https://github.com/google/googletest
 cd googletest
 mkdir build
@@ -96,12 +94,12 @@ cd msdk
 scl enable devtoolset-6 bash
 export PKG_CONFIG_PATH=${PKG_CONFIG_PATH}:/usr/local/lib/pkgconfig
 mkdir build && cd build
-cmake ..
+cmake3 ..
 make
 ```
 
 >ProTip:
->Output of `cmake` will have full information about the configuration in which Media SDK will be built. Read it carefully.
+>Output of `cmake3` will have full information about the configuration in which Media SDK will be built. Read it carefully.
 
 >ProTip:
 >Use following command to speed up the build: `make -j12` where 12 - is number of cores on your host
@@ -113,7 +111,7 @@ In addition to all previous steps install clang and configure cmake to use clang
 ```sh
 yum install clang-6.0
 mkdir build && cd build
-cmake .. -DCMAKE_C_COMPILER=clang-6.0 -DCMAKE_CXX_COMPILER=clang++-6.0
+cmake3 .. -DCMAKE_C_COMPILER=clang-6.0 -DCMAKE_CXX_COMPILER=clang++-6.0
 make
 ```
 
