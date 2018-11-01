@@ -80,7 +80,7 @@
       <td colspan="1">x11, wayland, opencl</td>
     </tr>
     <tr>
-      <td colspan="1">build-fastboot-gcc-8.1.0</td>
+      <td colspan="1">build-fastboot-gcc-8.2.0</td>
       <td colspan="1">
         <span>Ubuntu 18.04</span>
       </td>
@@ -106,7 +106,7 @@
       <td colspan="1">x11, wayland, opencl</td>
     </tr>
     <tr>
-      <td colspan="1">build-gcc-8.1.0</td>
+      <td colspan="1">build-gcc-8.2.0</td>
       <td colspan="1">
         <span>Ubuntu 18.04</span>
       </td>
