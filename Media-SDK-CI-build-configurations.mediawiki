@@ -16,7 +16,7 @@
       <td>
         <span>CentOS 7.3</span>
       </td>
-      <td>-DBUILD_ALL=ON -DENABLE_ALL=ON</td>
+      <td>-DBUILD_ALL=ON -DENABLE_ALL=ON -DENABLE_ITT=ON</td>
       <td>-O2 -Wformat -Wformat-security -Wall -Werror -D_FORTIFY_SOURCE=2 -fstack-protector-strong</td>
       <td>
         <span>gcc-6.3.1</span>
@@ -29,7 +29,7 @@
       </td>
       <td colspan="1">CentOS 7.3</td>
       <td colspan="1">
-        <span>-DBUILD_ALL=ON -DENABLE_ALL=ON</span>
+        <span>-DBUILD_ALL=ON -DENABLE_ALL=ON -DENABLE_ITT=ON</span>
       </td>
       <td colspan="1">
         <span>-O2 -Wformat -Wformat-security -Wall -Werror -D_FORTIFY_SOURCE=2 -fstack-protector-strong</span>
@@ -45,7 +45,7 @@
     <tr>
       <td colspan="1">build-api-next</td>
       <td colspan="1">CentOS 7.3</td>
-      <td colspan="1">-DBUILD_ALL=ON -DENABLE_ALL=ON -DAPI:STRING=latest</td>
+      <td colspan="1">-DBUILD_ALL=ON -DENABLE_ALL=ON -DENABLE_ITT=ON -DAPI:STRING=latest</td>
       <td colspan="1">-O2 -Wformat -Wformat-security -Wall -Werror -D_FORTIFY_SOURCE=2 -fstack-protector-strong</td>
       <td colspan="1">
         <span>gcc-6.3.1</span>
@@ -96,10 +96,8 @@
     <tr>
       <td>build-clang-6.0</td>
       <td>Ubuntu 18.04</td>
-      <td>-DCMAKE_C_COMPILER=clang-6.0 -DCMAKE_CXX_COMPILER=clang++-6.0</td>
-      <td>
-        <br/>
-      </td>
+      <td>-DBUILD_ALL=ON -DENABLE_ALL=ON -DENABLE_ITT=ON</td>
+      <td colspan="1">-O2 -Wformat -Wformat-security -Wall -D_FORTIFY_SOURCE=2 -fstack-protector-strong</td>
       <td>
         <span style="color: rgb(0,0,0);">clang-6.0</span>
       </td>
@@ -110,7 +108,7 @@
       <td colspan="1">
         <span>Ubuntu 18.04</span>
       </td>
-      <td colspan="1">-DBUILD_ALL=ON -DENABLE_ALL=ON</td>
+      <td colspan="1">-DBUILD_ALL=ON -DENABLE_ALL=ON -DENABLE_ITT=ON</td>
       <td colspan="1">-O2 -Wformat -Wformat-security -Wall -Werror -D_FORTIFY_SOURCE=2 -fstack-protector-strong</td>
       <td colspan="1">
         <span style="color: rgb(0,0,0);">gcc-8.2</span>
