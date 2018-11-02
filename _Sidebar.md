@@ -4,6 +4,7 @@
         - [[Build Media SDK on CentOS]]
         - [[Media SDK CI build configurations]]
     - Running Media SDK CI tests
+        - [[Run CI smoke tests]]
     - Additional information
         - [[Intel Graphics Support in Linux Kernels]]
         - [[Media SDK Binary Kernels]]
