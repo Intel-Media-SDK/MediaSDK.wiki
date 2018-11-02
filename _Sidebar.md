@@ -3,6 +3,7 @@
         - [[Build Media SDK on Ubuntu]]
         - [[Build Media SDK on CentOS]]
         - [[Media SDK CI build configurations]]
+    - Running Media SDK CI tests
     - Additional information
         - [[Intel Graphics Support in Linux Kernels]]
         - [[Media SDK Binary Kernels]]
