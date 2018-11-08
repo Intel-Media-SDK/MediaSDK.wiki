@@ -1,18 +1,23 @@
 ## The documentation below provides information on how to run CI smoke tests locally
 
-**Before running tests ensure that MediaSDK located in** `/opt/intel/mediasdk`  
+**Before running tests ensure that Intel Media SDK located in** `/opt/intel/mediasdk`  
 
-#### Export path to mediasdk folder
+#### Export path to Intel Media SDK folder
 ```sh
-export MFX_HOME=${MFX_HOME}:/opt/intel/mediasdk
+export MFX_HOME=/opt/intel/mediasdk
 ```
 #### Export path to libraries 
 ```sh
-export LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/opt/intel/mediasdk/lib64
+export LD_LIBRARY_PATH=/opt/intel/mediasdk/lib64
 ```
 #### Export path to driver 
 ```sh
-export LIBVA_DRIVERS_PATH=${LIBVA_DRIVERS_PATH}:/opt/intel/msdk_driver/lib64
+export LIBVA_DRIVERS_PATH=/opt/intel/msdk_driver/lib64
+```
+#### Clone Infrastructure of Intel Media SDK
+```sh
+git clone https://github.com/Intel-Media-SDK/infrastructure.git  
+cd ./infrastructure
 ```
 
 #### Run tests
