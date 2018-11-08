@@ -21,5 +21,9 @@ git clone https://github.com/Intel-Media-SDK/infrastructure.git
 
 #### Run tests
 ```sh
+# smoke tests
+python3 ./infrastructure/ted/ted.py
+
+# hevc-fei tests
 python3 ./infrastructure/smoke_test/hevc_fei_smoke_test.py
 ```
