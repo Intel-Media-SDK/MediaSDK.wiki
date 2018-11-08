@@ -16,11 +16,10 @@ export LIBVA_DRIVERS_PATH=/opt/intel/msdk_driver/lib64
 ```
 #### Clone Infrastructure of Intel Media SDK
 ```sh
-git clone https://github.com/Intel-Media-SDK/infrastructure.git  
-cd ./infrastructure/smoke_test
+git clone https://github.com/Intel-Media-SDK/infrastructure.git
 ```
 
 #### Run tests
 ```sh
-python3 hevc_fei_smoke_test.py
+python3 ./infrastructure/smoke_test/hevc_fei_smoke_test.py
 ```
