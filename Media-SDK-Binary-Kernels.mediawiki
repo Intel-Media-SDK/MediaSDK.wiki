@@ -195,11 +195,11 @@ These kernels are used if Media SDK VPP is configured with mfxExtVppMctf.
 |not published
 |SKL, KBL, CFL, BXT, GLK
 |-
-|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/src/genx_me_icl_isa.cpp genx_me_icllp_isa.cpp]
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/src/genx_me_icl_isa.cpp genx_me_icl_isa.cpp]
 |not published
 |ICL
 |-
-|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/src/genx_me_icl_isa.cpp genx_me_skl_isa.cpp]
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/src/genx_me_icllp_isa.cpp genx_me_icllp_isa.cpp]
 |not published
 |ICL-LP (Low Power)
 |}
