@@ -1,37 +1,54 @@
 __TOC__
 
-=Binary kernels table=
+=Binary kernels=
 
-The following table describes binary kernels which are used by Media SDK.
+Media SDK uses few kernels for different purposes. The following sections in detail describe each of them.
+
+==Field copy kernels==
+
+These kernels are accessible when Media SDK VPP is configured with mfxExtVPPFieldProcessing.
+
 {| class="wikitable"
 !Binary kernel
 !Kernel source(s)
 !Supported platforms
-!Feature
-!width="50%"|Media SDK uAPI
 |-
-|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/include/genx_fcopy_gen7_5_isa.h genx_fcopy_gen7_5_isa.h]
-[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/src/genx_fcopy_gen7_5_isa.cpp genx_fcopy_gen7_5_isa.cpp]
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/src/genx_fcopy_gen7_5_isa.cpp genx_fcopy_gen7_5_isa.cpp]
 |not published
 |HSW
-|rowspan="3"|Field copy kernel.
-|rowspan="3"|Media SDK VPP is configured with mfxExtVPPFieldProcessing
 |-
-|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/include/genx_fcopy_gen8_isa.h genx_fcopy_gen8_isa.h]
-[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/genx_fcopy_gen8_isa.cpp genx_fcopy_gen8_isa.cpp]
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/genx_fcopy_gen8_isa.cpp genx_fcopy_gen8_isa.cpp]
 |not published
 |BDW
 |-
-|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/include/genx_fcopy_gen9_isa.h genx_fcopy_gen9_isa.h]
-[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/genx_fcopy_gen9_isa.cpp genx_fcopy_gen9_isa.cpp]
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/genx_fcopy_gen9_isa.cpp genx_fcopy_gen9_isa.cpp]
 |not published
 |SKL, BXT, KBL, CFL, GLK
 |-
-|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/include/genx_hsw_simple_me_isa.h genx_hsw_simple_me_isa.h]
-[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/src/genx_hsw_simple_me_isa.cpp genx_hsw_simple_me_isa.cpp]
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/genx_fcopy_gen10_isa.cpp genx_fcopy_gen10_isa.cpp]
+|not published
+|CNL
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/genx_fcopy_gen11_isa.cpp genx_fcopy_gen11_isa.cpp]
+|not published
+|ICL
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/genx_fcopy_gen11lp_isa.cpp genx_fcopy_gen11lp_isa.cpp]
+|not published
+|ICL-LP (Low Power)
+|}
+
+==Look Ahead kernels==
+
+{| class="wikitable"
+!Binary kernel
+!Kernel source(s)
+!Supported platforms
+!Media SDK uAPI
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/src/genx_hsw_simple_me_isa.cpp genx_hsw_simple_me_isa.cpp]
 |not published
 |HSW
-|rowspan="3"|Look Ahead kernel
 |Used if one of the following conditions is met:
 * mfxInfoMFX::RateControlMethod = MFX_RATECONTROL_LA
 * mfxInfoMFX::RateControlMethod = MFX_RATECONTROL_LA_ICQ
@@ -39,11 +56,10 @@ Kernel configuration options exposed in MediaSDK uAPI:
 * mfxExtCodingOption2::LookAheadDepth
 * mfxExtCodingOption2::LookAheadDS
 |-
-|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/include/genx_bdw_simple_me_isa.h genx_bdw_simple_me_isa.h]
-[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/src/genx_bdw_simple_me_isa.cpp genx_bdw_simple_me_isa.cpp]
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/src/genx_bdw_simple_me_isa.cpp genx_bdw_simple_me_isa.cpp]
 |not published
 |BDW
-|Used if one of the following conditions is met:
+|rowspan="2"|Used if one of the following conditions is met:
 * mfxInfoMFX::RateControlMethod = MFX_RATECONTROL_LA
 * mfxInfoMFX::RateControlMethod = MFX_RATECONTROL_LA_ICQ
 * mfxInfoMFX::RateControlMethod = MFX_RATECONTROL_LA_EXT
@@ -51,43 +67,46 @@ Kernel configuration options exposed in MediaSDK uAPI:
 Kernel configuration options exposed in MediaSDK uAPI:
 * mfxExtCodingOption2::LookAheadDepth
 * mfxExtCodingOption2::LookAheadDS
-* mfxExtCodingOption2::MaxSliceSize
+* mfxExtCodingOption2::MaxSliceSize (for Gen9+ with mfxInfoMFX::LowPower=Disabled since VDENC implementation supports this feature natively)
 |-
-|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/include/genx_skl_simple_me_isa.h genx_skl_simple_me_isa.h]
-[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/src/genx_skl_simple_me_isa.cpp genx_skl_simple_me_isa.cpp]
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/src/genx_skl_simple_me_isa.cpp genx_skl_simple_me_isa.cpp]
 |not published
 |SKL, BXT, KBL, CFL, GLK
-|Used if one of the following conditions is met:
-* mfxInfoMFX::RateControlMethod = MFX_RATECONTROL_LA
-* mfxInfoMFX::RateControlMethod = MFX_RATECONTROL_LA_ICQ
-* mfxInfoMFX::RateControlMethod = MFX_RATECONTROL_LA_EXT
-* mfxInfoMFX::RateControlMethod = MFX_RATECONTROL_LA_HRD
-Kernel configuration options exposed in MediaSDK uAPI:
-* mfxExtCodingOption2::LookAheadDepth
-* mfxExtCodingOption2::LookAheadDS
-* mfxExtCodingOption2::MaxSliceSize with mfxInfoMFX::LowPower=Disabled since VDENC implementation supports this feature natively)
+|}
+
+==Weighted Prediction (Fade Detection) kernels==
+
+These kernels are used via mfxExtCodingOption3::FadeDetection uAPI
+
+{| class="wikitable"
+!Binary kernel
+!Kernel source(s)
+!Supported platforms
 |-
-|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/include/genx_skl_histogram_isa.h genx_skl_histogram_isa.h]
-[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/src/genx_skl_histogram_isa.cpp genx_skl_histogram_isa.cpp]
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/src/genx_skl_histogram_isa.cpp genx_skl_histogram_isa.cpp]
 |not published
 |SKL, BXT, KBL, CFL, GLK
-|Weighted Prediction kernel (Fade Detection).
-|mfxExtCodingOption3::FadeDetection
+|}
+
+==GPU copy and horizontal mirroring kernels==
+
+{| class="wikitable"
+!Binary kernel
+!Kernel source(s)
+!Supported platforms
+!Media SDK uAPI
 |-
-|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/copy_kernels/include/cht_copy_kernel_genx_isa.h cht_copy_kernel_genx_isa.h]
-[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/copy_kernels/src/genx_cht_copy_isa.cpp genx_cht_copy_isa.cpp]
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/copy_kernels/src/genx_cht_copy_isa.cpp genx_cht_copy_isa.cpp]
 |not published
 |BDW
-|rowspan="2"|GPU copy and horizontal mirroring kernel
 |Used if one of the following conditions is met:
 * System memory I/O with mfxInitParam::GPUCopy = MFX_GPUCOPY_ON
 * Media SDK VPP is configured with mfxExtVPPMirroring::Type = MFX_MIRRORING_HORIZONTAL
 |-
-|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/copy_kernels/include/skl_copy_kernel_genx_isa.h skl_copy_kernel_genx_isa.h]
-[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/copy_kernels/src/genx_skl_copy_isa.cpp genx_skl_copy_isa.cpp]
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/copy_kernels/src/genx_skl_copy_isa.cpp genx_skl_copy_isa.cpp]
 |not published
 |SKL, BXT, KBL, CFL, GLK
-|Used if one of the following conditions is met:
+|rowspan="4"|Used if one of the following conditions is met:
 * System memory I/O with mfxInitParam::GPUCopy = MFX_GPUCOPY_ON:
 ** For video <> system memory transfrer
 ** For BXT, KBL, CFL, GLK (excluding SKL) to support 10-bit color formats (performs copy and shift operation)
@@ -96,63 +115,99 @@ Kernel configuration options exposed in MediaSDK uAPI:
 Kernel configuration options exposed in MediaSDK uAPI:
 * mfxFrameInfo::Shift (for 10-bit support - for system memory I/O as an option to get data in LSB instead of MSB defined by HW
 |-
-|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/include/genx_mc_bdw_isa.h genx_mc_bdw_isa.h]
-[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/src/genx_mc_bdw_isa.cpp genx_mc_bdw_isa.cpp]
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/copy_kernels/src/genx_cnl_copy_isa.cpp genx_cnl_copy_isa.cpp]
+|not published
+|CNL
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/copy_kernels/src/genx_icl_copy_isa.cpp genx_icl_copy_isa.cpp]
+|not published
+|ICL
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/copy_kernels/src/genx_icllp_copy_isa.cpp genx_icllp_copy_isa.cpp]
+|not published
+|ICL-LP (Low Power)
+|}
+
+==Motion compensation and merge kernels==
+
+These kernels are used if Media SDK VPP is configured with mfxExtVppMctf.
+
+{| class="wikitable"
+!Binary kernel
+!Kernel source(s)
+!Supported platforms
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/src/genx_mc_bdw_isa.cpp genx_mc_bdw_isa.cpp]
 |not published
 |BDW
-|rowspan="2"|Motion compensation and merge kernel
-|rowspan="6"|Media SDK VPP is configured with mfxExtVppMctf
 |-
-|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/include/genx_mc_skl_isa.h genx_mc_skl_isa.h]
-[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/src/genx_mc_skl_isa.cpp genx_mc_skl_isa.cpp]
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/src/genx_mc_skl_isa.cpp genx_mc_skl_isa.cpp]
 |not published
 |SKL, KBL, CFL, BXT, GLK
+|}
+
+==Motion Estimation kernels (runs on VME)==
+
+These kernels are used if Media SDK VPP is configured with mfxExtVppMctf.
+
+{| class="wikitable"
+!Binary kernel
+!Kernel source(s)
+!Supported platforms
 |-
-|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/include/genx_me_bdw_isa.h genx_me_bdw_isa.h]
-[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/src/genx_me_bdw_isa.cpp genx_me_bdw_isa.cpp]
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/src/genx_me_bdw_isa.cpp genx_me_bdw_isa.cpp]
 |not published
 |BDW
-|rowspan="2"|Motion Estimation kernel (runs on VME)
 |-
-|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/include/genx_me_skl_isa.h genx_me_skl_isa.h]
-[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/src/genx_me_skl_isa.cpp genx_me_skl_isa.cpp]
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/src/genx_me_skl_isa.cpp genx_me_skl_isa.cpp]
 |not published
 |SKL, KBL, CFL, BXT, GLK
+|}
+
+==Spatial filtering kernels==
+
+These kernels are used if Media SDK VPP is configured with mfxExtVppMctf.
+
+{| class="wikitable"
+!Binary kernel
+!Kernel source(s)
+!Supported platforms
 |-
-|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/include/genx_sd_bdw_isa.h genx_sd_bdw_isa.h]
-[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/src/genx_sd_bdw_isa.cpp genx_sd_bdw_isa.cpp]
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/src/genx_sd_bdw_isa.cpp genx_sd_bdw_isa.cpp]
 |not published
 |BDW
-|rowspan="2"|Spatial filtering kernel
 |-
-|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/include/genx_sd_skl_isa.h genx_sd_skl_isa.h]
-[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/src/genx_sd_skl_isa.cpp genx_sd_skl_isa.cpp]
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/src/genx_sd_skl_isa.cpp genx_sd_skl_isa.cpp]
 |not published
 |SKL, KBL, CFL, BXT, GLK
-|-
-|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/asc/include/genx_scd_bdw_isa.h genx_scd_bdw_isa.h]
-[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/asc/src/genx_scd_bdw_isa.cpp genx_scd_bdw_isa.cpp]
-|not published
-|BDW
-|rowspan="4"|Resizing kernel, does direct subsampling of any size to 128x64 of luma layer
-|rowspan="4"|Used if one of the following conditions is met:
+|}
+
+==Resizing kernels==
+
+These kernels perform direct subsampling of any size to 128x64 of luma layer. They are used if one of the following conditions are met:
 * Media SDK VPP is configured with mfxExtVPPDeinterlacing::Mode = MFX_DEINTERLACING_ADVANCED_SCD
 * Media SDK VPP is configured with mfxExtVppMctf
 * Media SDK AVC encoder uses External BRC with SCD (via mfxExtBRC)
 * Media SDK AVC encoders use adaptive LTR configured via mfxExtCodingOption3::ExtBrcAdaptiveLTR
+
+{| class="wikitable"
+!Binary kernel
+!Kernel source(s)
+!Supported platforms
 |-
-|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/asc/include/genx_scd_bxt_isa.h genx_scd_bxt_isa.h]
-[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/asc/src/genx_scd_bxt_isa.cpp genx_scd_bxt_isa.cpp]
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/asc/src/genx_scd_bdw_isa.cpp genx_scd_bdw_isa.cpp]
+|not published
+|BDW
+|-
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/asc/src/genx_scd_bxt_isa.cpp genx_scd_bxt_isa.cpp]
 |not published
 |BXT
 |-
-|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/asc/include/genx_scd_cnl_isa.h genx_scd_cnl_isa.h]
-[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/asc/src/genx_scd_cnl_isa.cpp genx_scd_cnl_isa.cpp]
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/asc/src/genx_scd_cnl_isa.cpp genx_scd_cnl_isa.cpp]
 |not published
 |CNL
 |-
-|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/asc/include/genx_scd_skl_isa.h genx_scd_skl_isa.h]
-[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/asc/src/genx_scd_skl_isa.cpp genx_scd_skl_isa.cpp]
+|[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/asc/src/genx_scd_skl_isa.cpp genx_scd_skl_isa.cpp]
 |not published
 |SKL, KBL, CFL, GLK
 |}
