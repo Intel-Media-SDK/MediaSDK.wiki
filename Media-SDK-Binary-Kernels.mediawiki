@@ -49,25 +49,25 @@ These kernels are accessible when Media SDK VPP is configured with mfxExtVPPFiel
 |[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/src/genx_hsw_simple_me_isa.cpp genx_hsw_simple_me_isa.cpp]
 |not published
 |HSW
-|Used if one of the following conditions is met:
-* mfxInfoMFX::RateControlMethod = MFX_RATECONTROL_LA
-* mfxInfoMFX::RateControlMethod = MFX_RATECONTROL_LA_ICQ
-Kernel configuration options exposed in MediaSDK uAPI:
-* mfxExtCodingOption2::LookAheadDepth
-* mfxExtCodingOption2::LookAheadDS
+|Used if mfxInfoMFX::RateControlMethod is one of:
+* MFX_RATECONTROL_LA
+* MFX_RATECONTROL_LA_ICQ
+Kernel configuration options exposed in mfxExtCodingOption2 MediaSDK uAPI:
+* LookAheadDepth
+* LookAheadDS
 |-
 |[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/src/genx_bdw_simple_me_isa.cpp genx_bdw_simple_me_isa.cpp]
 |not published
 |BDW
-|rowspan="2"|Used if one of the following conditions is met:
-* mfxInfoMFX::RateControlMethod = MFX_RATECONTROL_LA
-* mfxInfoMFX::RateControlMethod = MFX_RATECONTROL_LA_ICQ
-* mfxInfoMFX::RateControlMethod = MFX_RATECONTROL_LA_EXT
-* mfxInfoMFX::RateControlMethod = MFX_RATECONTROL_LA_HRD
-Kernel configuration options exposed in MediaSDK uAPI:
-* mfxExtCodingOption2::LookAheadDepth
-* mfxExtCodingOption2::LookAheadDS
-* mfxExtCodingOption2::MaxSliceSize (for Gen9+ with mfxInfoMFX::LowPower=Disabled since VDENC implementation supports this feature natively)
+|rowspan="2"|Used if mfxInfoMFX::RateControlMethod is one of:
+* MFX_RATECONTROL_LA
+* MFX_RATECONTROL_LA_ICQ
+* MFX_RATECONTROL_LA_EXT
+* MFX_RATECONTROL_LA_HRD
+Kernel configuration options exposed in mfxExtCodingOption2 MediaSDK uAPI:
+* LookAheadDepth
+* LookAheadDS
+* MaxSliceSize (for Gen9+ with mfxInfoMFX::LowPower=Disabled since VDENC implementation supports this feature natively)
 |-
 |[https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/src/genx_skl_simple_me_isa.cpp genx_skl_simple_me_isa.cpp]
 |not published
