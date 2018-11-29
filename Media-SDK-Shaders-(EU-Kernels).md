@@ -1,4 +1,4 @@
-* [Binary kernels](#binary-kernels)
+* [Shaders](#shaders)
   - [Field copy kernels](#field-copy-kernels)
   - [Look Ahead kernels](#look-ahead-kernels)
   - [GPU copy and horizontal mirroring kernels](#gpu-copy-and-horizontal-mirroring-kernels)
@@ -11,9 +11,9 @@
 * [Disable binary kernels at compile time](#disable-binary-kernels-at-compile-time)
 * [Build kernels from sources](#build-kernels-from-sources)
 
-# Binary kernels
+# Shaders
 
-Media SDK uses few kernels for different purposes. The following sections in detail describe each of them.
+Media SDK uses few shaders (EU kernels) for different purposes. The following sections in detail describe each of them.
 
 ## Field copy kernels
 
