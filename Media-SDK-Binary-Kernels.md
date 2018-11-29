@@ -1,4 +1,15 @@
-__TOC__
+* [Binary kernels](#binary-kernels)
+  - [Field copy kernels](#field-copy-kernels)
+  - [Look Ahead kernels](#look-ahead-kernels)
+  - [GPU copy and horizontal mirroring kernels](#gpu-copy-and-horizontal-mirroring-kernels)
+  - [Weighted Prediction (Fade Detection) kernels](#weighted-prediction-fade-detection-kernels)
+  - [Spatial filtering kernels](#spatial-filtering-kernels)
+  - [Motion compensation and merge kernels](#motion-compensation-and-merge-kernels)
+  - [Motion Estimation kernels (runs on VME)](#motion-estimation-kernels-runs-on-vme)
+  - [Resizing kernels](#resizing-kernels)
+* [Runtime prerequisites](#runtime-prerequisites)
+* [Disable binary kernels at compile time](#disable-binary-kernels-at-compile-time)
+* [Build kernels from sources](#build-kernels-from-sources)
 
 # Binary kernels
 
@@ -124,7 +135,7 @@ Pre-built binary kernels:
 |[genx_me_gen11_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/isa/genx_me_gen11_isa.cpp)|ICL|
 |[genx_me_gen11lp_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/isa/genx_me_gen11lp_isa.cpp)|ICL-LP (Low Power)|
 
-==Spatial filtering kernels==
+## Spatial filtering kernels
 
 These kernels are used if Media SDK VPP is configured with mfxExtVppMctf.
 
