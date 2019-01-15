@@ -20,13 +20,12 @@ Media SDK uses few shaders (EU kernels) for different purposes. The following se
 These kernels are accessible when Media SDK VPP is configured with mfxExtVPPFieldProcessing.
 
 Kernel sources:
-* not published
+* [_studio/mfx_lib/genx/field_copy/src/genx_fcopy.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/src/genx_fcopy.cpp)
 
 Pre-built binary kernels:
 
 | Binary kernel | Supported platforms |
 | ------------- | ------------------- |
-|[genx_fcopy_gen7_5_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/isa/genx_fcopy_gen7_5_isa.cpp)|HSW|
 |[genx_fcopy_gen8_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/isa/genx_fcopy_gen8_isa.cpp)|BDW|
 |[genx_fcopy_gen9_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/isa/genx_fcopy_gen9_isa.cpp)|SKL, BXT, KBL, CFL, GLK|
 |[genx_fcopy_gen10_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/isa/genx_fcopy_gen10_isa.cpp)|CNL|
