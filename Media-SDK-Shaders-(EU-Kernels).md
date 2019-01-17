@@ -48,7 +48,7 @@ Kernel configuration options exposed in mfxExtCodingOption2 MediaSDK uAPI:
   - Note: LowPower (VDENC) implementation supports this feature natively
 
 Kernel sources:
-* not published
+* [_studio/mfx_lib/genx/h264_encode/src/genx_simple_me.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/src/genx_simple_me.cpp)
 
 Pre-built binary kernels:
 
@@ -66,7 +66,7 @@ Pre-built binary kernels:
 These kernels are used via mfxExtCodingOption3::FadeDetection uAPI.
 
 Kernel sources:
-* not published
+* [_studio/mfx_lib/genx/h264_encode/src/genx_histogram.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/src/genx_histogram.cpp)
 
 Pre-built binary kernels:
 
@@ -194,11 +194,10 @@ As of now there are issues around proper installation of these packages on the s
 * https://github.com/intel/intel-graphics-compiler/issues/31
 * https://github.com/intel/intel-graphics-compiler/issues/33
 * https://github.com/intel/intel-graphics-compiler/issues/35
-* https://github.com/intel/intel-graphics-compiler/issues/36
 
-To rebuild mediasdk shaders, execute:
+To rebuild mediasdk shaders, make sure that `cmc` and `GenX_IR` executables are in the path:
 ```sh
-export CMC_SEARCH_PATH=/path/to/compilers/installation
+export PATH=/path/to/cmc:/path/to/GenX_IR:$PATH
 cmake -DBUILD_KERNELS=ON /path/to/mediasdk
 make
 make install
