@@ -1,28 +1,49 @@
 ## The documentation below provides information on how to run CI smoke tests locally
+#### This documentation is created to run tests on Linux OS distributions
 
-**Before running tests ensure that Intel Media SDK located in** `/opt/intel/mediasdk`  
+**Before running tests ensure that required packages are installed:**  
+`git`   
+`python >= 3.6`
 
-#### Export path to Intel Media SDK folder
+As for default we assume:  
+Media SDK has been previously compiled and installed to `/opt/intel/mediasdk`  
+Media driver has been compiled and installed to `/opt/intel/msdk_driver`  
+
+
+### Create bash script run_tests.sh
 ```sh
-export MFX_HOME=/opt/intel/mediasdk
-```
-#### Export path to libraries 
-```sh
-export LD_LIBRARY_PATH=/opt/intel/mediasdk/lib64
-```
-#### Export path to driver 
-```sh
-export LIBVA_DRIVERS_PATH=/opt/intel/msdk_driver/lib64
-```
-#### Clone Infrastructure of Intel Media SDK
-```sh
+#!/bin/bash
+
+# If you have different configuration specify it as followed 
+MSDK_CMAKE_INSTALL_PREFIX=/opt/intel/mediasdk
+DRIVER_CMAKE_INSTALL_PREFIX=/opt/intel/msdk_driver
+
+# Export path to Intel Media SDK folder
+export MFX_HOME=$MSDK_CMAKE_INSTALL_PREFIX
+
+# Export path to libraries
+export LD_LIBRARY_PATH=$MSDK_CMAKE_INSTALL_PREFIX/lib64
+
+# Export path to driver
+export LIBVA_DRIVERS_PATH=$DRIVER_CMAKE_INSTALL_PREFIX/lib64
+
+# Clone Infrastructure of Intel Media SDK
 git clone https://github.com/Intel-Media-SDK/infrastructure.git
-```
 
-#### Run tests
-```sh
+# Run CI Smoke tests 
 python3 ./infrastructure/ted/ted.py
 
-# run hevc-fei smoke tests separately 
+# Run special CI hevc-fei smoke tests
 python3 ./infrastructure/smoke_test/hevc_fei_smoke_test.py
+```
+
+
+#### Note: Make the script executable
+```sh
+chmod +x run_tests.sh
+```
+
+###  Execute run_tests.sh 
+```sh
+source ./run_tests
 ```
