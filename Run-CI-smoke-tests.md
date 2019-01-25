@@ -45,5 +45,5 @@ chmod +x run_tests.sh
 
 ###  Execute run_tests.sh 
 ```sh
-source ./run_tests
+source ./run_tests.sh
 ```
