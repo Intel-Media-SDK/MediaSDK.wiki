@@ -1,3 +1,5 @@
+Note: this is just informational page, if it somehow contradicts with mediasdk-man, mediasdk-man will be right source of information
+
 Media SDK API
 =============
 
