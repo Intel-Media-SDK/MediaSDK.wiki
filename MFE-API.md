@@ -74,8 +74,8 @@ mfxExtMultiFrameParams
   This structure used to query supported parameters for MFE operation
   and encoder initialization parameters.
  
-  MFXVideoENCODE\_Query or MFXVideoENC\_Query function reports maximum
-  number of frames supported for particular codec into MaxNumFrames and
+  MFXVideoENCODE\_Query or MFXVideoENC\_Query function helps to identify maximum
+  number of frames supported for particular codec set in MaxNumFrames and
   supported MFEMode.
  
   MFXVideoENCODE\_Init or MFXVideoENC\_Init function enables maximum
