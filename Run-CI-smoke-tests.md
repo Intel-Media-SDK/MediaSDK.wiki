@@ -2,9 +2,11 @@
 #### This documentation is created to run tests on Linux OS distributions
 
 **Before running tests ensure that required packages are installed:**  
-`git`
-`git-lfs`
-`python >= 3.6`
+```
+git
+git-lfs
+python >= 3.6
+```
 
 As for default we assume:  
 Media SDK has been previously compiled and installed to `/opt/intel/mediasdk`  
