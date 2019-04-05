@@ -53,6 +53,8 @@ wget https://wayland.freedesktop.org/releases/wayland-1.8.93.tar.xz
 tar xf wayland-1.8.93.tar.xz
 cd wayland-1.8.93
 ./configure --disable-documentation
+# If wayland-client can't be found while cmake try this:
+./configure --disable-documentation --prefix=/usr --libdir=/usr/lib64
 make
 make install
 
