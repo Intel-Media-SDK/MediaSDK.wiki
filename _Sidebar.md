@@ -1,4 +1,5 @@
 - [[Home]]
+    - [[Intel media stack on Ubuntu]]
     - Building Media SDK
         - [[Build Media SDK on Ubuntu]]
         - [[Build Media SDK on CentOS]]
