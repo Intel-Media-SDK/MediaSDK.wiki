@@ -52,10 +52,14 @@ After that you can try to run the following command lines to verify that media s
 export LIBVA_DRIVER_NAME=iHD
 wget https://fate-suite.libav.org/h264-conformance/AUD_MW_E.264
 
-/usr/share/mfx/samples/sample_decode h264 -i AUD_MW_E.264                   # decode H.264 video stream w/ maximum speed
-/usr/share/mfx/samples/sample_decode h264 -i AUD_MW_E.264 -o AUD_MW_E.yuv   # dump output YUV
+# Decode H.264 video stream w/ maximum speed
+/usr/share/mfx/samples/sample_decode h264 -i AUD_MW_E.264
 
-/usr/share/mfx/samples/sample_decode h264 -i AUD_MW_E.264 -r -rgb4 -f 30    # render stream on the screen w/ X Server
+# Decode H.264 video stream and dump output YUV
+/usr/share/mfx/samples/sample_decode h264 -i AUD_MW_E.264 -o AUD_MW_E.yuv
+
+# Decode H.264 video stream and render output on the screen under X Server
+/usr/share/mfx/samples/sample_decode h264 -i AUD_MW_E.264 -r -rgb4 -f 30
 
 # Encode H.264 stream w/ Low Power encoder on gen9+ (skl+)
 # Caveat: unfortunately as of now this feature is not available
