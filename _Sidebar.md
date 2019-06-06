@@ -3,6 +3,7 @@
     - Building Media SDK
         - [[Build Media SDK on Ubuntu]]
         - [[Build Media SDK on CentOS]]
+        - [[Build Media SDK on Windows]]
         - [[Media SDK CI build configurations]]
     - Running Media SDK CI tests
         - [[Run CI smoke tests]]
