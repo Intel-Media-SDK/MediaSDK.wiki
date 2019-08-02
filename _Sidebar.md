@@ -14,3 +14,4 @@
         - [[MFE Overview]]
         - [[Media SDK MFE Architecture]]
         - [[MFE API]]
+    - [[Performance monitoring and debug]]
