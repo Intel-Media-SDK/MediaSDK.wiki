@@ -108,15 +108,42 @@ Quick start commands:
 |perf list
 |Get list of available perf event
 |-
-|perf list
-|Get list of available perf event
+|perf stat -e cpu-cycles,power/energy-cores/ ls /sys
+|Collect per-task events
 |-
-|perf list
-|Get list of available perf event
+|perf stat -e cpu-cycles,power/energy-cores/ -a ls /sys
+|Collect global events (mind -a option)
 |-
-|perf list
-|Get list of available perf event
+|perf stat -e i915/rcs0-busy/,i915/vcs0-busy/ -a < workload.sh >
+|Collect busy times for RCS0 and VCS0 (i915 events are global)
 |-
-|perf list
-|Get list of available perf event
+|perf stat -e i915/rcs0-busy/,i915/vcs0-busy/ -a -I 100 < workload.sh >
+|Sample busy metrics each 100 ms
+|-
+|perf record -g < workload.sh >
+|Collect CPU% metrics
+|-
+|perf report -G
+|View collected metrics from perf record
+|-
 |}
+How to get data similar to the one reported by metrics monitor (you may wish to tweak reporting interval):
+<pre>perf stat -e i915/rcs0-busy/,i915/vcs0-busy/,i915/vcs1-busy/,i915/vecs0-busy/,i915/vcs0-busy/,i915/actual-frequency/ -a -I 100 <workload.sh> </pre>
+How to access metrics from the application:
+* See [https://github.com/Intel-Media-SDK/MediaSDK/tree/master/samples/metrics_monitor metrics monitor] which is a sample for Linux perf
+Example:
+<pre>
+# perf stat -e i915/rcs0-busy/,i915/vcs0-busy/,i915/vcs1-busy/,i915/vecs0-busy/,i915/vcs0-busy/ -a <workload.sh>
+ 
+ 
+ Performance counter stats for 'system wide':
+ 
+     7,946,514,387 ns   i915/rcs0-busy/
+     3,206,574,844 ns   i915/vcs0-busy/
+     3,206,763,484 ns   i915/vcs1-busy/
+     6,842,922,734 ns   i915/vecs0-busy/
+ 
+       8.436751418 seconds time elapsed
+</pre>
+
+=Linux metrics monitor=
