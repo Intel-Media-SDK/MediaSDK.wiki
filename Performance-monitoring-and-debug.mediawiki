@@ -285,3 +285,12 @@ $INSTALL/igt-gpu-tools/scripts/trace.pl --html < workload.data > node_modules/wo
 firefox node_modules/workload.html
 </pre>
 Please, pay attention that location of output workload.html is important: it should be in node_modules directory. Display example:
+[[perf-tools/igt-trace.jpg]]
+
+=UMDPerfProfiler=
+Quick start:
+* Source: [https://github.com/intel/media-driver/tree/master/Tools/MediaDriverTools/UMDPerfProfiler UMDPerfProfiler]
+* Permits to collect and profile media tasks timing
+
+=VTune=
+Comprehensive performance analysis tool. Permits to collect various HW CPU and GPU counters, profile application, display tasks timelines. For details see [https://software.intel.com/en-us/vtune VTune].
