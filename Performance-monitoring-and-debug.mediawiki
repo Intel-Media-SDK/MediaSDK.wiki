@@ -90,7 +90,8 @@ Key available tools:
 |-
 |}
 Mind that appropriate permissions are required to get ''some'' metrics:
-# /proc/sys/kernel/perf_event_paranoid system file specifies kernel action globally for all users:
+
+1. /proc/sys/kernel/perf_event_paranoid system file specifies kernel action globally for all users:
 {| class="wikitable"
 !Value
 !Meaning
@@ -117,7 +118,8 @@ Mind that appropriate permissions are required to get ''some'' metrics:
 |Depending on the distribution! Not all distributions support this setting. Known distributions are: Debian, Android.
 |-
 |}
-# Alternatively application can be granted capabilities by the privileged users - see which capabilities are needed in the previous table. In this case this application would be capable to request events statistics if ran by any user (who has permission to execute this program). For example, to grant CAP_SYS_ADMIN to metrics_monitor application:
+
+2. Alternatively application can be granted capabilities by the privileged users - see which capabilities are needed in the previous table. In this case this application would be capable to request events statistics if ran by any user (who has permission to execute this program). For example, to grant CAP_SYS_ADMIN to metrics_monitor application:
 <pre>
 $ sudo setcap cap_sys_admin+ep metrics_monitor
 $ sudo getcap metrics_monitor
@@ -126,6 +128,7 @@ metrics_monitor = cap_sys_admin+ep
 $ sudo setcap -r metrics_monitor  # this command will remove all the caps from the metrics_monitor
 </pre>
 Pay attention that as soon as some capabilities are set for the application, shared libraries from which this application depends on will be searched for only in the system paths, i.e. LD_LIBRARY_PATH adjustments would no longer be possible: make sure that all dependencies for applications with capabilities are properly installed.
+
 Quick start commands:
 {| class="wikitable"
 !Command
