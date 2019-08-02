@@ -176,3 +176,112 @@ Example:
 </pre>
 
 =Linux metrics monitor=
+Quick start:
+* For more information see: [https://github.com/Intel-Media-SDK/MediaSDK/blob/master/doc/samples/readme-metrics_monitor_linux.pdf metrics monitor readme]
+* Sources: [https://github.com/Intel-Media-SDK/MediaSDK/tree/master/samples/metrics_monitor metrics monitor]
+* To run:
+** <pre>sudo LD_LIBRARY_PATH=$MFX_INSTALL/share/mfx/samples $MFX_INSTALL/share/mfx/samples/metrics_monitor</pre>
+** Run workload in parallel shell
+
+See Linux perf notes about required permissions. Metrics monitor reports the following:
+{| class="wikitable"
+!Metric
+!Corresponding i915 event
+!Meaning
+|-
+|RENDER usage
+|i915/rcs0-busy/
+|RCS (Render Engine, GPGPU) utilization, [0-100%]
+|-
+|VIDEO usage
+|i915/vcs0-busy/
+|VCS0 (VDBOX0) utilization, [0-100%]
+|-
+|VIDEO_E usage
+|i915/vecs0-busy/
+|VECS (VEBOX) utilization, [0-100%]
+|-
+|VIDEO2 usage
+|i915/vcs1-busy/
+|VCS1 (VDBOX1) utilization, [0-100%]
+|-
+|GT Freq
+|i915/actual-frequency/
+|Actual (granted) average GPU frequency, MHz
+|-
+|}
+
+Example:
+<pre> 
+perf stat -e i915/rcs0-busy/,i915/vcs0-busy/,i915/vcs1-busy/,i915/vecs0-busy/,i915/vcs0-busy/ -a <workload.sh> 
+ 
+RENDER usage: 0.00,   VIDEO usage: 0.00,  VIDEO_E usage: 0.00  VIDEO2 usage: 0.00  GT Freq: 349.95
+RENDER usage: 0.00,   VIDEO usage: 0.00,  VIDEO_E usage: 0.00  VIDEO2 usage: 0.00  GT Freq: 349.95
+RENDER usage: 1.85,   VIDEO usage: 4.09,  VIDEO_E usage: 7.13  VIDEO2 usage: 4.09  GT Freq: 453.94
+RENDER usage: 99.01,  VIDEO usage: 36.88, VIDEO_E usage: 77.94 VIDEO2 usage: 36.90 GT Freq: 949.88
+RENDER usage: 100.00, VIDEO usage: 37.34, VIDEO_E usage: 77.80 VIDEO2 usage: 37.39 GT Freq: 949.84
+RENDER usage: 100.00, VIDEO usage: 37.86, VIDEO_E usage: 78.84 VIDEO2 usage: 37.91 GT Freq: 949.88
+</pre>
+
+=gputop=
+Quick start:
+* For mode details see: [https://github.com/rib/gputop gputop]
+* Permits to access Intel GPU HW counters
+* Server-kind application to collect data
+To run server: <pre>sudo gputop</pre>
+
+To collect data: <pre>gputop-wrapper -m RenderBasic -c GpuCoreClocks,EuActive,L3Misses,GtiL3Throughput,EuFpuBothActive</pre>
+
+<pre>
+Server: localhost:7890
+Sampling period: 1 s
+Monitoring system wide
+Connected
+ 
+System info:
+    Kernel release: 4.15.0-rc4+
+    Kernel build: #49 SMP Tue Dec 19 12:17:49 GMT 2017
+CPU info:
+    CPU model: Intel(R) Core(TM) i7-7500U CPU @ 2.70GHz
+    CPU cores: 4
+GPU info:
+    GT name: Kabylake GT2 (Gen 9, PCI 0x5916)
+    Topology: 168 threads, 24 EUs, 1 slices, 3 subslices
+    GT frequency range: 0.0MHz / 0.0MHz
+    CS timestamp frequency: 12000000 Hz / 83.33 ns
+OA info:
+    OA Hardware Sampling Exponent: 22
+    OA Hardware Period: 699050666 ns / 699.1 ms
+  Timestamp  GpuCoreClocks  EuActive      L3Misses  GtiL3Throughput  EuFpuBothActive
+         (ns)     (cycles/s)       (%)  (messages/s)              (B)              (%)
+ 285961912416,770.9 M cycles,  0.919 %,   1473133.00,       89.91 MiB,         0.256 %
+ 286992496416,900.1 M cycles,   1.04 %,   2036968.00,       124.3 MiB,         0.316 %
+ 288190601500,521.4 M cycles,   1.81 %,   2030997.00,         124 MiB,         0.537 %
+ 289519269500,1.028 G cycles,   11.8 %,  33181879.00,       1.978 GiB,          3.82 %
+ 290562176250,1.007 G cycles,   11.1 %,  30115582.00,       1.795 GiB,          3.66 %
+ 291569408333,905.9 M cycles,     10 %,  24534419.00,       1.462 GiB,          3.18 %
+ 292590314500,762.4 M cycles,   6.89 %,  10934947.00,       667.4 MiB,          2.31 %
+ 293954678166,538.5 M cycles,   1.72 %,   2034698.00,       124.2 MiB,         0.543 %
+ 295323480416,751.6 M cycles,   1.28 %,   2034477.00,       124.2 MiB,         0.356 %
+</pre>
+
+=IGT trace.pl=
+Quick start:
+* Source: [https://cgit.freedesktop.org/xorg/app/intel-gpu-tools/tree/scripts/trace.pl IGT trace.pl]
+* Requires:
+** Linux perf to collect data and dump in raw text format: yum install perf
+** VIS to render in HTML: apt-get install npm && npm install vis
+** CONFIG_DRM_I915_LOW_LEVEL_TRACEPOINTS=y
+* Permits to view i915 perf events on the timeline
+To dump data in raw text format:
+<pre>
+$INSTALL/igt-gpu-tools/scripts/trace.pl --trace <workload.sh>   # will produce perf.data file
+perf script > workload.data
+</pre>
+To render data in html:
+<pre>
+mkdir ~/workdir && cd ~/workdir && npm install vis
+$INSTALL/igt-gpu-tools/scripts/trace.pl --html < workload.data > node_modules/workload.html    # mind that < and > are redirections
+firefox node_modules/workload.html
+</pre>
+Please, pay attention that location of output workload.html is important: it should be in node_modules directory. Display example:
