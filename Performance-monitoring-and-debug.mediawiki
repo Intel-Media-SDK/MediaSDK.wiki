@@ -1,0 +1,122 @@
+__TOC__
+
+=Overview=
+
+There are 2 distinctive kind of usages around collecting performance data:
+# Performance monitoring (which might happen at production environment)
+# Performance debug (which happens in development debug environment)
+Available tools usually focus on one of the above usages, sometimes - both.
+
+{| class="wikitable"
+!Tool
+!OS
+!Monitoring
+!Debug
+!uAPI
+!Notes
+|-
+|<strong>[https://github.com/rib/gputop/ gputop]</strong>
+|Linux
+|Possible (w/ care)
+|Yes
+|No
+|Performance monitoring possible (without high impact on the system) for some counters
+|-
+|<strong>[https://cgit.freedesktop.org/xorg/app/intel-gpu-tools/tree/scripts/trace.pl IGT trace.pl]</strong>
+|Linux
+|No
+|Yes
+|No
+|&nbsp;
+|-
+|<strong>[https://perf.wiki.kernel.org/index.php/Main_Page Linux perf]</strong>
+|Linux
+|Yes
+|Yes
+|Yes
+|&nbsp;
+|-
+|<strong>[https://github.com/Intel-Media-SDK/MediaSDK/tree/master/samples/metrics_monitor metrics monitor]</strong>
+|Linux
+|Yes
+|High level only
+|Yes
+|Sample for Linux perf
+|-
+|<strong>[https://github.com/intel/media-driver/tree/master/Tools/MediaDriverTools/UMDPerfProfiler UMDPerfProfiler]</strong>
+|Linux
+|No
+|Yes
+|No
+|&nbsp;
+|-
+|<strong>[https://software.intel.com/en-us/vtune VTune]</strong>
+|Linux/Windows
+|No
+|Yes
+|No
+|&nbsp;
+|}
+
+=Linux perf=
+Quick start:
+* For more information see: [https://perf.wiki.kernel.org/index.php/Main_Page/ Linux perf] .
+* To install on Linux:
+** Either install thru package manager like: yum install perf
+** Or build from [https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/tools/perf sources] which are inside kernel tree: cd tools && make perf
+* You have an access to API documentation: man 2 perf_event_open
+Key available tools:
+{| class="wikitable"
+!Tool
+!Description
+|-
+|<strong>perf stat</strong>
+|Obtain event counts
+|-
+|<strong>perf record</strong>
+|Record events for later reporting
+|-
+|<strong>perf report</strong>
+|Break down events by process, function, etc.
+|-
+|<strong>perf annotate</strong>
+|Annotate assembly or source code with event counts
+|-
+|<strong>perf top</strong>
+|See live event count
+|-
+|<strong>perf bench</strong>
+|Run different kernel microbenchmarks
+|-
+|}
+Mind that appropriate permissions are required to get ''some'' metrics:
+# /proc/sys/kernel/perf_event_paranoid system file specifies kernel action globally for all users:
+# Alternatively application can be granted capabilities by the privileged users - see which capabilities are needed in the previous table. In this case this application would be capable to request events statistics if ran by any user (who has permission to execute this program). For example, to grant CAP_SYS_ADMIN to metrics_monitor application:
+<pre>
+$ sudo setcap cap_sys_admin+ep metrics_monitor
+$ sudo getcap metrics_monitor
+metrics_monitor = cap_sys_admin+ep
+
+$ sudo setcap -r metrics_monitor  # this command will remove all the caps from the metrics_monitor
+</pre>
+Pay attention that as soon as some capabilities are set for the application, shared libraries from which this application depends on will be searched for only in the system paths, i.e. LD_LIBRARY_PATH adjustments would no longer be possible: make sure that all dependencies for applications with capabilities are properly installed.
+Quick start commands:
+{| class="wikitable"
+!Command
+!Description
+|-
+|perf list
+|Get list of available perf event
+|-
+|perf list
+|Get list of available perf event
+|-
+|perf list
+|Get list of available perf event
+|-
+|perf list
+|Get list of available perf event
+|-
+|perf list
+|Get list of available perf event
+|}
