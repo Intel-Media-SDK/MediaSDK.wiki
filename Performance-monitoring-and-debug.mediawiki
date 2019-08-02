@@ -70,27 +70,53 @@ Key available tools:
 !Tool
 !Description
 |-
-|<strong>perf stat</strong>
+|[https://perf.wiki.kernel.org/index.php/Tutorial#Counting_with_perf_stat perf stat]
 |Obtain event counts
 |-
-|<strong>perf record</strong>
+|[https://perf.wiki.kernel.org/index.php/Tutorial#Sampling_with_perf_record perf record]
 |Record events for later reporting
 |-
-|<strong>perf report</strong>
+|[https://perf.wiki.kernel.org/index.php/Tutorial#Sample_analysis_with_perf_report perf report]
 |Break down events by process, function, etc.
 |-
-|<strong>perf annotate</strong>
+|[https://perf.wiki.kernel.org/index.php/Tutorial#Source_level_analysis_with_perf_annotate perf annotate]
 |Annotate assembly or source code with event counts
 |-
-|<strong>perf top</strong>
+|[https://perf.wiki.kernel.org/index.php/Tutorial#Live_analysis_with_perf_top perf top]
 |See live event count
 |-
-|<strong>perf bench</strong>
+|[https://perf.wiki.kernel.org/index.php/Tutorial#Benchmarking_with_perf_bench perf bench]
 |Run different kernel microbenchmarks
 |-
 |}
 Mind that appropriate permissions are required to get ''some'' metrics:
 # /proc/sys/kernel/perf_event_paranoid system file specifies kernel action globally for all users:
+{| class="wikitable"
+!Value
+!Meaning
+!Notes
+|-
+| -1
+|Allow use of (almost) all events by all users
+|
+|-
+|>= 0
+|Disallow raw tracepoint access by users without CAP_IOC_LOCK
+|
+|-
+|>= 1
+|Disallow CPU event access by users without CAP_SYS_ADMIN
+|Starting from this level non-priv users will not be able to query global statistics
+|-
+|>= 2
+|Disallow kernel profiling by users without CAP_SYS_ADMIN
+|
+|-
+|>= 3	
+|Disallow events access by non-priv users
+|Depending on the distribution! Not all distributions support this setting. Known distributions are: Debian, Android.
+|-
+|}
 # Alternatively application can be granted capabilities by the privileged users - see which capabilities are needed in the previous table. In this case this application would be capable to request events statistics if ran by any user (who has permission to execute this program). For example, to grant CAP_SYS_ADMIN to metrics_monitor application:
 <pre>
 $ sudo setcap cap_sys_admin+ep metrics_monitor
