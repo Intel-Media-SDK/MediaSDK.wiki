@@ -91,9 +91,9 @@ After that you will have all Media SDK binaries in the folder `build`.
 ### In case of clang building
 In addition to all previous steps install clang and configure cmake to use clang during the build:
 ```sh
-sudo apt-get install clang-6.0
+sudo apt-get install clang-8
 mkdir build && cd build
-cmake .. -DCMAKE_C_COMPILER=clang-6.0 -DCMAKE_CXX_COMPILER=clang++-6.0
+cmake .. -DCMAKE_C_COMPILER=clang-8 -DCMAKE_CXX_COMPILER=clang++-8
 make
 ```
 
