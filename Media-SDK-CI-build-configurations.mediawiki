@@ -80,7 +80,7 @@
       <td colspan="1">x11, wayland, opencl</td>
     </tr>
     <tr>
-      <td colspan="1">build-fastboot-gcc-8.2.0</td>
+      <td colspan="1">build-fastboot-gcc-9.1.0</td>
       <td colspan="1">
         <span>Ubuntu 18.04</span>
       </td>
@@ -89,29 +89,29 @@
       </td>
       <td colspan="1">-O2 -Wformat -Wformat-security -Wall -Werror -D_FORTIFY_SOURCE=2 -fstack-protector-strong</td>
       <td colspan="1">
-        <span style="color: rgb(0,0,0);">gcc-8.2</span>
+        <span style="color: rgb(0,0,0);">gcc-9.1.0</span>
       </td>
       <td colspan="1">x11, wayland, opencl</td>
     </tr>
     <tr>
-      <td>build-clang-6.0</td>
+      <td>build-clang-8.0</td>
       <td>Ubuntu 18.04</td>
       <td>-DBUILD_ALL=ON -DENABLE_ALL=ON -DENABLE_ITT=ON</td>
       <td colspan="1">-O2 -Wformat -Wformat-security -Wall -D_FORTIFY_SOURCE=2 -fstack-protector-strong</td>
       <td>
-        <span style="color: rgb(0,0,0);">clang-6.0</span>
+        <span style="color: rgb(0,0,0);">clang-8</span>
       </td>
       <td colspan="1">x11, wayland, opencl</td>
     </tr>
     <tr>
-      <td colspan="1">build-gcc-8.2.0</td>
+      <td colspan="1">build-gcc-9.1.0</td>
       <td colspan="1">
         <span>Ubuntu 18.04</span>
       </td>
       <td colspan="1">-DBUILD_ALL=ON -DENABLE_ALL=ON -DENABLE_ITT=ON</td>
       <td colspan="1">-O2 -Wformat -Wformat-security -Wall -Werror -D_FORTIFY_SOURCE=2 -fstack-protector-strong</td>
       <td colspan="1">
-        <span style="color: rgb(0,0,0);">gcc-8.2</span>
+        <span style="color: rgb(0,0,0);">gcc-9.1.0</span>
       </td>
       <td colspan="1">x11, wayland, opencl</td>
     </tr>
