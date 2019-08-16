@@ -15,3 +15,4 @@
         - [[Media SDK MFE Architecture]]
         - [[MFE API]]
     - [[Performance monitoring and debug]]
+    - [[Build and use ffmpeg with MediaSDK]]
