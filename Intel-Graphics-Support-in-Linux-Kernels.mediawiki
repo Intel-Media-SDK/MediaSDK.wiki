@@ -524,9 +524,60 @@ The following table is actually a shortened version of the table from the next s
 
 =Commits which removed Preliminary/Alpha Support Flags=
 
-==CNL==
+==ICL==
+
+See: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?id=2909bf0562693b39edda06359ea265fac877f937
 <pre>
-commit [https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git/commit/?id=ccf74400da4d7c94307ac24e7398337d9c4312d9 ccf74400da4d7c94307ac24e7398337d9c4312d9]
+commit 2909bf0562693b39edda06359ea265fac877f937
+Author: José Roberto de Souza <jose.souza@intel.com>
+Date:   Tue Mar 5 14:11:53 2019 -0800
+
+    drm/i915/icl: Remove alpha support protection
+
+    Now with the watermarks fixes merged, Icelake is stable enough to
+    have the alpha support protection flag removed.
+
+    We have a few ICL machines in our CI and it is mostly green with
+    failures in tests that will not impact future linux installations.
+    Also there is no warnings, errors, flickering or any visual defects
+    while doing ordinary tasks like browsing and editing documents in a
+    dual monitor setup.
+
+    As a reminder i915.alpha_support was created to protect
+    future linux installation's iso images that might contain a
+    kernel from the enabling time of the new platform. Without this
+    protection most of linux installation was recommending
+    nomodeset option during installation that was getting stick
+    there after installation.
+
+    Specifically, alpha support says nothing about the development
+    state of the hardware, and everything about the state of the
+    driver in a kernel release.
+
+    This is semantically no different from the old
+    preliminary_hw_support flag, but the old one was all too often
+    interpreted as (preliminary hw) support instead of the intended
+    (preliminary) hw support, and it was misleading for everyone.
+    Hence the rename.
+
+    Reference: https://intel-gfx-ci.01.org/tree/drm-tip/fi-icl-y.html
+    Reference: https://intel-gfx-ci.01.org/tree/drm-tip/shard-iclb.html
+    Cc: James Ausmus <james.ausmus@intel.com>
+    Cc: Jani Saarinen <jani.saarinen@intel.com>
+    Cc: Paulo Zanoni <paulo.r.zanoni@intel.com>
+    Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
+    Cc: Jani Nikula <jani.nikula@intel.com>
+    Cc: Ville Syrjälä <ville.syrjala@linux.intel.com>
+    Signed-off-by: José Roberto de Souza <jose.souza@intel.com>
+    Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+    Link: https://patchwork.freedesktop.org/patch/msgid/20190305221153.359-1-jose.souza@intel.com
+</pre>
+
+==CNL==
+
+See: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?id=ccf74400da4d7c94307ac24e7398337d9c4312d9
+<pre>
+commit ccf74400da4d7c94307ac24e7398337d9c4312d9
 Author: Rodrigo Vivi <rodrigo.vivi@intel.com>
 Date:   Wed Feb 14 12:42:05 2018 -0800
 
@@ -568,8 +619,10 @@ Date:   Wed Feb 14 12:42:05 2018 -0800
 </pre>
 
 ==CFL==
+
+See: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git/commit/?id=e6b20bf1b77c24465393b5b1e12781110cedc12c
 <pre>
-commit [https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git/commit/?id=e6b20bf1b77c24465393b5b1e12781110cedc12c
+commit e6b20bf1b77c24465393b5b1e12781110cedc12c
 Author: Rodrigo Vivi <rodrigo.vivi@intel.com>
 Date:   Thu Sep 7 16:06:32 2017 -0700
 
@@ -607,8 +660,10 @@ Date:   Thu Jun 8 14:48:00 2017 +0300
 </pre>
 
 ==BXT==
+
+See: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git/commit/?id=c73930266d3b060d0ff0832b71caad95ac09b4a6
 <pre>
-commit [https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git/commit/?id=c73930266d3b060d0ff0832b71caad95ac09b4a6
+commit c73930266d3b060d0ff0832b71caad95ac09b4a6
 Author: Imre Deak <imre.deak@intel.com>
 Date:   Fri Jul 1 17:40:45 2016 +0300
 
@@ -623,6 +678,8 @@ Date:   Fri Jul 1 17:40:45 2016 +0300
 </pre>
 
 ==KBL==
+
+See: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git/commit/?id=9c7417022ded5700a4b1a11da59951ebf080e4e0
 <pre>
 commit 9c7417022ded5700a4b1a11da59951ebf080e4e0
 Author: Rodrigo Vivi <rodrigo.vivi@intel.com>
@@ -639,6 +696,8 @@ Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
 </pre>
 
 ==SKL==
+
+See: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git/commit/?id=4b0c8bb016e7f36e2d6ec230f9177f88def690d5
 <pre>
 commit 4b0c8bb016e7f36e2d6ec230f9177f88def690d5
 Author: Damien Lespiau <damien.lespiau@intel.com>
@@ -653,6 +712,8 @@ Date:   Thu Jul 16 17:08:09 2015 +0100
 </pre>
 
 ==CHV==
+
+See: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git/commit/?id=7a8785f7eea5f1a35f10d2fbdee7df1febb850de
 <pre>
 commit 7a8785f7eea5f1a35f10d2fbdee7df1febb850de
 Author: Ville Syrjälä <ville.syrjala@linux.intel.com>
@@ -668,6 +729,8 @@ Date:   Wed Mar 11 22:52:28 2015 +0200
 </pre>
 
 ==BDW==
+
+See: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git/commit/?id=babb1903511f147b7c9ef3c06f13b036cac31997
 <pre>
 commit babb1903511f147b7c9ef3c06f13b036cac31997
 Author: Jesse Barnes <jbarnes@virtuousgeek.org>
