@@ -120,3 +120,13 @@ Error reinitializing filters!
 Failed to inject frame into filter network: Invalid argument
 Error while processing the decoded data for stream #0:0
 ```
+
+## Useful links
+* Hardware/Quick Sink FFmpeg wiki: https://trac.ffmpeg.org/wiki/Hardware/QuickSync
+* FFmpeg documentation: https://ffmpeg.org/ffmpeg-all.html
+  * QSV-encoders: https://ffmpeg.org/ffmpeg-all.html#QSV-encoders
+* FFmpeg upstream repository: https://git.ffmpeg.org/ffmpeg.git
+  > Note: contributions makes thru mailing lists: https://ffmpeg.org/mailman/listinfo/ffmpeg-devel
+* Github mirror: https://github.com/FFmpeg/FFmpeg
+  > Note: it does not accept PRs
+* Fork repository for verification patches before submission to upstream: https://github.com/intel-media-ci/ffmpeg
