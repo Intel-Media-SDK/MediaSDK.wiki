@@ -20,6 +20,11 @@ You can get it in two ways:
   sudo apt-get install libva-dev libmfx-dev intel-media-va-driver-non-free
   export LIBVA_DRIVER_NAME=iHD
   ```
+
+For build ffplay (as part of ffmpeg) you also need to install additional dependencies:
+```
+sudo apt-get install libsdl2-dev
+```
   
 ## Build FFmpeg
 ### Get ffmpeg sources
@@ -34,7 +39,8 @@ Configure ffmpeg for use with vaapi and MediaSDK. Main key is `--enable-libmfx`
 ./configure --arch=x86_64 --disable-yasm --enable-vaapi --enable-libmfx
 make
 ```
-Or if you need a debug version of ffmpeg you can try
+
+If you need a debug version of ffmpeg you can try
 ```
 ./configure --arch=x86_64 --disable-yasm --enable-vaapi --enable-libmfx  \
             --enable-debug=3 --disable-stripping --extra-cflags=-gstabs+ \
