@@ -24,7 +24,7 @@ You can get it in two ways:
 ## Build FFmpeg
 ### Get ffmpeg sources
 ```
-git clone github.com/ffmpeg/ffmpeg
+git clone https://github.com/ffmpeg/ffmpeg
 cd ffmpeg
 ```
 
