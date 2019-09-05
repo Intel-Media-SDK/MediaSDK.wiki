@@ -12,18 +12,6 @@
       <th colspan="1">Environment</th>
     </tr>
     <tr>
-      <td>build-master-branch (post-merge build)</td>
-      <td>
-        <span>CentOS 7.3</span>
-      </td>
-      <td>-DBUILD_ALL=ON -DENABLE_ALL=ON -DENABLE_ITT=ON</td>
-      <td>-O2 -Wformat -Wformat-security -Wall -Werror -D_FORTIFY_SOURCE=2 -fstack-protector-strong</td>
-      <td>
-        <span>gcc-6.3.1</span>
-      </td>
-      <td colspan="1">x11, wayland, opencl</td>
-    </tr>
-    <tr>
       <td colspan="1">
         <span>build</span>
       </td>
@@ -57,7 +45,7 @@
     </tr>
     <tr>
       <td colspan="1">build-api-next-defconfig</td>
-      <td colspan="1">CentOS 6.9</td>
+      <td colspan="1">CentOS 7.6</td>
       <td colspan="1">-DAPI:STRING=latest</td>
       <td colspan="1">-O2 -Wformat -Wformat-security -Wall -Werror -D_FORTIFY_SOURCE=2 -fstack-protector-strong</td>
       <td colspan="1">
