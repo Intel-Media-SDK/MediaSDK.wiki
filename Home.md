@@ -18,4 +18,4 @@ Linux Samples Readme Documents:
 * [Sample VPP](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/doc/samples/readme-vpp_linux.md)
 * [Metrics Monitor](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/doc/samples/readme-metrics_monitor_linux.pdf)
 
-Please, submit an [issue](https://github.com/Intel-Media-SDK/MediaSDK/issues/new) if any of the above documents needs to be improved.
+Please, submit an [issue](https://github.com/Intel-Media-SDK/MediaSDK/issues/new) if any of the above documents needs to be improved or other topics covered.
