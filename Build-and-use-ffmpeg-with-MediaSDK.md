@@ -109,7 +109,11 @@ ffmpeg -hwaccel qsv -c:v h264_qsv -i AUD_MW_E.264     \
 ```
 For more details you can also read [Advanced Video options](http://www.ffmpeg.org/ffmpeg.html#Advanced-Video-options) on FFmpeg wiki.
 
-## Possible troubleshouting
+### Advanced examples
+
+* [[RTMP streaming with FFmpeg and MediaSDK]]
+
+## Troubleshouting
 ### ERROR: libmfx not found
 Usually it happens, if you forgot to specify pkg-config path (default for manual build is `/opt/intel/mediasdk/lib/pkgconfig`, and for apt-get is `/usr/lib/x86_64-linux-gnu/pkgconfig`):
 ```
