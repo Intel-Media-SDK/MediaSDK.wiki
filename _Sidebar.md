@@ -5,6 +5,7 @@
     - [[Build and use ffmpeg with MediaSDK]]
     - [[Build and use GStreamer with MediaSDK]]
     - [[RTMP streaming with FFmpeg and MediaSDK]]
+    - [[Running on GPU under docker]]
     - [[Performance monitoring and debug]]
 - Building Media SDK
     - [[Build Media SDK on Ubuntu]]
