@@ -16,6 +16,6 @@ Linux Samples Readme Documents:
 * [Sample Decode](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/doc/samples/readme-decode_linux.md)
 * [Sample Encode](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/doc/samples/readme-encode_linux.md)
 * [Sample VPP](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/doc/samples/readme-vpp_linux.md)
-* [Metrics Monitor](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/doc/samples/readme-metrics_monitor_linux.pdf)
+* [Metrics Monitor](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/doc/samples/readme-metrics_monitor_linux.md)
 
 Please, submit an [issue](https://github.com/Intel-Media-SDK/MediaSDK/issues/new) if any of the above documents needs to be improved or other topics covered.
