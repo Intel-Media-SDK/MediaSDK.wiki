@@ -85,7 +85,7 @@
       <td>build-clang-8.0</td>
       <td>Ubuntu 18.04</td>
       <td>-DBUILD_ALL=ON -DENABLE_ALL=ON -DENABLE_ITT=ON</td>
-      <td colspan="1">-O2 -Wformat -Wformat-security -Wall -D_FORTIFY_SOURCE=2 -fstack-protector-strong</td>
+      <td colspan="1">-O2 -Wformat -Wformat-security -Wall -Werror -D_FORTIFY_SOURCE=2 -fstack-protector-strong</td>
       <td>
         <span style="color: rgb(0,0,0);">clang-8</span>
       </td>
