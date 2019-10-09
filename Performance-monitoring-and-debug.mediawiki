@@ -271,6 +271,7 @@ Quick start:
 * Requires:
 ** Linux perf to collect data and dump in raw text format: yum install perf
 ** VIS to render in HTML: apt-get install npm && npm install vis
+** CONFIG_EXPERT=y
 ** CONFIG_DRM_I915_LOW_LEVEL_TRACEPOINTS=y
 * Permits to view i915 perf events on the timeline
 To dump data in raw text format:
