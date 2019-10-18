@@ -56,17 +56,16 @@ wget https://fate-suite.libav.org/h264-conformance/AUD_MW_E.264
 /usr/share/mfx/samples/sample_decode h264 -i AUD_MW_E.264
 
 # Decode H.264 video stream and dump output YUV
-/usr/share/mfx/samples/sample_decode h264 -i AUD_MW_E.264 -o AUD_MW_E.yuv
+/usr/share/mfx/samples/sample_decode h264 -i AUD_MW_E.264 -o AUD_MW_E.yuv -i420
+# You can verify the result comparing with the following checksum:
+# sha1sum AUD_MW_E.yuv
+e17a3f8cfeeeb1cc46218c3c797d24dd84e82b59  AUD_MW_E.yuv
 
 # Decode H.264 video stream and render output on the screen under X Server
 /usr/share/mfx/samples/sample_decode h264 -i AUD_MW_E.264 -r -rgb4 -f 30
 
 # Encode H.264 stream w/ Low Power encoder on gen9+ (skl+)
-# Caveat: unfortunately as of now this feature is not available
-# on Ubuntu due to:
-#  * https://github.com/intel/media-driver/issues/613
-#  * https://github.com/Intel-Media-SDK/MediaSDK/issues/1398
-# /usr/share/mfx/samples/sample_encode h264 \
+/usr/share/mfx/samples/sample_encode h264 \
   -w 176 -h 144 -f 30 -cqp -qpi 30 -qpp 30 -qpb 30 -qsv-ff  \
   -i AUD_MW_E.yuv -o encoded_AUD_MW_E.264
 ```
@@ -152,7 +151,8 @@ sudo apt-get install libva-dev libmfx-dev
 
 Media SDK:
 * [MediaSDK#1396](https://github.com/Intel-Media-SDK/MediaSDK/issues/1396) - sample decode on-screen rendering fails under ubuntu 19.04
-* [MediaSDK#1398](https://github.com/Intel-Media-SDK/MediaSDK/issues/1398) - AVC low power encoding fails on ubuntu 19.04
 
-iHD driver:
-* [media-driver#613](https://github.com/intel/media-driver/issues/613) - AVC low power encoding fails on ubuntu 19.04 with intel-media-va-driver
+# Changelog
+
+Issues addressed with Ubuntu 19.10:
+* Fixed failures of AVC low power encoding, [MediaSDK#1398](https://github.com/Intel-Media-SDK/MediaSDK/issues/1398), [media-driver#613](https://github.com/intel/media-driver/issues/613)
