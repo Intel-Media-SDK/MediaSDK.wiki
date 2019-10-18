@@ -159,7 +159,7 @@ Mind, please, that this command line requires NV12 to RGB4 color space conversio
 
 # Known Issues
 
-As of now, nothing reported.
+* [MediaSDK#1735](https://github.com/Intel-Media-SDK/MediaSDK/issues/1735): Different AVC low power encoding quality on free and non-free media drivers
 
 # Changelog
 
