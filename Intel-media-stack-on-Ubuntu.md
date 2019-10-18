@@ -160,6 +160,7 @@ Mind, please, that this command line requires NV12 to RGB4 color space conversio
 # Known Issues
 
 * [MediaSDK#1735](https://github.com/Intel-Media-SDK/MediaSDK/issues/1735): Different AVC low power encoding quality on free and non-free media drivers
+* [MediaSDK#1736](https://github.com/Intel-Media-SDK/MediaSDK/issues/1736): Sample decode crashes if X server can't be initialized
 
 # Changelog
 
