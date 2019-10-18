@@ -122,16 +122,19 @@ root@36401aceffb3:/# ls /dev/dri/*
 /dev/dri/card0  /dev/dri/renderD128
 </pre>
 
-After that you should be able to run something on GPU if it does not require on screen rendering. If it does require on screen rendering you additionally need to pass <code>--net=host</code> argument:
+After that you should be able to run something on GPU if it does not require on screen rendering. In case of on screen X server rendering you additionally need to pass <code>--net=host</code> argument and point to correct <code>DISPLAY</code>:
 <pre>
-#host# docker run --privileged --net=host -it ubuntu:19.04
+#host# docker run --privileged --net=host -e DISPLAY=$DISPLAY -it ubuntu:19.04
 root@hostname:/#
 </pre>
 
-Summarizing all the above, here is some complete example to try out. Example assumes running CentOS 7 connected to the display as a host and Ubuntu 19.04 in a container:
+If your X server configuration differs from default one, for example if you run under SSH, you might additionally need to pass correct DISPLAY environment variable:
+
+
+Summarizing all the above, here is some complete example to try out. Example assumes running CentOS 7 connected to the display as a host and Ubuntu 19.04 (or later version) in a container:
 <pre>
 #host# docker pull ubuntu:19.04
-#host# docker run -it --privileged --net=host -e LIBVA_DRIVER_NAME=iHD my_ubuntu
+#host# docker run -it --privileged --net=host -e LIBVA_DRIVER_NAME=iHD -e DISPLAY=$DISPLAY my_ubuntu
 root@hostname:/# apt-get install wget
 root@hostname:/# wget https://fate-suite.libav.org/h264-conformance/AUD_MW_E.264
 
