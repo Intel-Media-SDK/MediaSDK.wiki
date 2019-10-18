@@ -61,14 +61,13 @@ wget https://fate-suite.libav.org/h264-conformance/AUD_MW_E.264
 # sha1sum AUD_MW_E.yuv
 e17a3f8cfeeeb1cc46218c3c797d24dd84e82b59  AUD_MW_E.yuv
 
-# Decode H.264 video stream and render output on the screen under X Server
-/usr/share/mfx/samples/sample_decode h264 -i AUD_MW_E.264 -r -rgb4 -f 30
-
 # Encode H.264 stream w/ Low Power encoder on gen9+ (skl+)
 /usr/share/mfx/samples/sample_encode h264 \
   -w 176 -h 144 -f 30 -cqp -qpi 30 -qpp 30 -qpb 30 -qsv-ff  \
   -i AUD_MW_E.yuv -o encoded_AUD_MW_E.264
 ```
+
+Above command lines don't require running graphical server (for example, X server).
 
 # Available Drivers
 
@@ -147,12 +146,23 @@ To install Intel media stack development environment run:
 sudo apt-get install libva-dev libmfx-dev
 ```
 
+# On-screen rendering
+
+To try on-screen rendering under X Server via sample decode, execute:
+
+```
+# Decode H.264 video stream and render output on the screen under X Server
+/usr/share/mfx/samples/sample_decode h264 -i AUD_MW_E.264 -r -rgb4 -f 30
+```
+
+Mind, please, that this command line requires NV12 to RGB4 color space conversion which might not be available for your particular platform under default free driver (`intel-media-va-driver`), but should be available for non-free one (`intel-media-va-driver-non-free`)
+
 # Known Issues
 
-Media SDK:
-* [MediaSDK#1396](https://github.com/Intel-Media-SDK/MediaSDK/issues/1396) - sample decode on-screen rendering fails under ubuntu 19.04
+As of now, nothing reported.
 
 # Changelog
 
 Issues addressed with Ubuntu 19.10:
 * Fixed failures of AVC low power encoding, [MediaSDK#1398](https://github.com/Intel-Media-SDK/MediaSDK/issues/1398), [media-driver#613](https://github.com/intel/media-driver/issues/613)
+* Improved error reporting in sample decode for on-screen rendering, see [MediaSDK#1396](https://github.com/Intel-Media-SDK/MediaSDK/issues/1396)
