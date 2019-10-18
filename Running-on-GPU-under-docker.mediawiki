@@ -18,21 +18,21 @@ For major Linux distributions names and tags are eventually correspond to distri
 !Tag
 !Comments
 |-
-|rowspan="4"|Ubuntu
+|rowspan="4"|[https://hub.docker.com/_/ubuntu Ubuntu]
 |rowspan="4"|ubuntu
 |18.04
 |Latest LTS
 |-
-|19.04
+|19.10
 |Latest rolling release
 |-
 |rolling
-|Currently 19.04
+|Currently 19.10
 |-
 |devel
 |Currently 19.10
 |-
-|rowspan="4"|Fedora
+|rowspan="4"|[https://hub.docker.com/_/fedora Fedora]
 |rowspan="4"|fedora
 |latest
 |Currently 30
@@ -46,7 +46,7 @@ For major Linux distributions names and tags are eventually correspond to distri
 |rawhide
 |Latest development
 |-
-|rowspan="2"|CentOS
+|rowspan="2"|[https://hub.docker.com/_/centos CentOS]
 |rowspan="2"|centos
 |latest
 |Currently CentOS 7
@@ -58,7 +58,7 @@ For major Linux distributions names and tags are eventually correspond to distri
 
 Hence, you can install these images as follows:
 <pre>
-docker pull ubuntu:19.04
+docker pull ubuntu:19.10
 docker pull fedora:30
 docker pull centos:7
 </pre>
@@ -74,10 +74,10 @@ Once you got desired OS docker image installed, you most likely will need to cus
 
 To access docker shell (very basic non-customized access) run:
 <pre>
-#host# docker run -it ubuntu:19.04
+#host# docker run -it ubuntu:19.10
 root@36401aceffb3:/#
 </pre>
-You can install software under docker via usual OS package manager. For example, under Ubuntu 19.04 we can install media stack as described in [https://github.com/Intel-Media-SDK/MediaSDK/wiki/Intel-media-stack-on-Ubuntu Intel media stack on Ubuntu]:
+You can install software under docker via usual OS package manager. For example, under Ubuntu 19.10 we can install media stack as described in [https://github.com/Intel-Media-SDK/MediaSDK/wiki/Intel-media-stack-on-Ubuntu Intel media stack on Ubuntu]:
 <pre>
 root@36401aceffb3:/# apt-get install libmfx1 libmfx-tools
 root@36401aceffb3:/# apt-get install libva-drm2 libva-x11-2 vainfo
@@ -89,22 +89,22 @@ Mind that once you will logout from the docker image you will need to save your 
 #host# docker commit 36401aceffb3 my_ubuntu
 </pre>
 
-Where <code>36401aceffb3</code> is image ID assigned by docker you the image from which you just logged out and <code>my_ubuntu</code> is a new image name (just to avoid overriding clean <code>ubuntu:19.04</code>).
+Where <code>36401aceffb3</code> is image ID assigned by docker you the image from which you just logged out and <code>my_ubuntu</code> is a new image name (just to avoid overriding clean <code>ubuntu:19.10</code>).
 
 Most likely you will need to access some directories on your home system. For that you need to map them with <code>-v </host/path>:</image/path></code> argument to <code>docker run</code>:
 <pre>
 #host# touch confirm_map.stamp
-#host# docker run -v ~:/host_home -it ubuntu:19.04
+#host# docker run -v ~:/host_home -it ubuntu:19.10
 root@36401aceffb3:/# ls /host_home/confirm_map.stamp
 /host_home/confirm_map.stamp
 </pre>
 
 To pass some environment variables to the docker image, use <code>-e NAME=VALUE</code> command:
 <pre>
-#host# docker run -it ubuntu:19.04
+#host# docker run -it ubuntu:19.10
 root@36401aceffb3:/# echo $LIBVA_DRIVER_NAME
 
-#host# docker run -e LIBVA_DRIVER_NAME=iHD -it ubuntu:19.04
+#host# docker run -e LIBVA_DRIVER_NAME=iHD -it ubuntu:19.10
 root@36401aceffb3:/# echo $LIBVA_DRIVER_NAME
 iHD
 </pre>
@@ -113,28 +113,30 @@ iHD
 
 You won't see GPU under docker by default. To be able to access host system GPU you need to use <code>--privileged</code> argument to <code>docker run</code> command:
 <pre>
-#host# docker run -it ubuntu:19.04
+#host# docker run -it ubuntu:19.10
 root@36401aceffb3:/# ls /dev/dri/*
 ls: cannot access '/dev/dri/*': No such file or directory
 
-#host# docker run --privileged -it ubuntu:19.04
+#host# docker run --privileged -it ubuntu:19.10
 root@36401aceffb3:/# ls /dev/dri/*
 /dev/dri/card0  /dev/dri/renderD128
 </pre>
 
 After that you should be able to run something on GPU if it does not require on screen rendering. In case of on screen X server rendering you additionally need to pass <code>--net=host</code> argument and point to correct <code>DISPLAY</code>:
 <pre>
-#host# docker run --privileged --net=host -e DISPLAY=$DISPLAY -it ubuntu:19.04
+#host# docker run --privileged --net=host -e DISPLAY=$DISPLAY -it ubuntu:19.10
 root@hostname:/#
 </pre>
 
 If your X server configuration differs from default one, for example if you run under SSH, you might additionally need to pass correct DISPLAY environment variable:
 
 
-Summarizing all the above, here is some complete example to try out. Example assumes running CentOS 7 connected to the display as a host and Ubuntu 19.04 (or later version) in a container:
+Summarizing all the above, here is some complete example to try out. Example assumes running CentOS 7 connected to the display as a host and Ubuntu 19.10 (or later version) in a container:
 <pre>
-#host# docker pull ubuntu:19.04
-#host# docker run -it --privileged --net=host -e LIBVA_DRIVER_NAME=iHD -e DISPLAY=$DISPLAY my_ubuntu
+#host# docker pull ubuntu:19.10
+#host# docker run -it --privileged --net=host \
+    -e LIBVA_DRIVER_NAME=iHD -e DISPLAY=$DISPLAY \
+    ubuntu:19.10
 root@hostname:/# apt-get install wget
 root@hostname:/# wget https://fate-suite.libav.org/h264-conformance/AUD_MW_E.264
 
