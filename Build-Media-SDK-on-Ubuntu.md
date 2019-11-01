@@ -15,7 +15,7 @@ sudo apt-get install meson libdrm-dev automake libtool
 #For that do the following:
 git clone https://github.com/intel/libva.git
 cd libva
-git checkout tags/2.1.1.pre1-20180601
+git checkout tag/2.6.0.pre1
 
 #Build using make
 ./autogen.sh
