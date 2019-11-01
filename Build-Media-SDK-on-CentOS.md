@@ -16,7 +16,7 @@ yum install devtoolset-6
 #For that do the following:
 git clone https://github.com/intel/libva.git
 cd libva
-git checkout tags/2.3.0
+git checkout tag/2.6.0.pre1
 
 scl enable devtoolset-6 bash
 ./autogen.sh
