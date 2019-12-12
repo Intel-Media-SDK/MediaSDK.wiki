@@ -29,10 +29,12 @@ The following table is actually a shortened version of the table from the next s
 !CFL
 !CNL
 !ICL
+!TGL
 |-
 |<strong>3.16</strong>
 |<strong>LTS, April 2020</strong>
 |&#9989;
+|&nbsp;
 |&nbsp;
 |&nbsp;
 |&nbsp;
@@ -65,6 +67,7 @@ The following table is actually a shortened version of the table from the next s
 |&nbsp;
 |&nbsp;
 |&nbsp;
+|&nbsp;
 |-
 |<strong>4.14</strong>
 |<strong>LTS, January 2024</strong>
@@ -74,6 +77,7 @@ The following table is actually a shortened version of the table from the next s
 |&#9989;
 |&#9989;
 |&#9989;
+|&nbsp;
 |&nbsp;
 |&nbsp;
 |&nbsp;
@@ -89,9 +93,11 @@ The following table is actually a shortened version of the table from the next s
 |&#9989;
 |&#9989;
 |&nbsp;
-|-
-|5.2
 |&nbsp;
+|-
+|5.4
+|&nbsp;
+|&#9989;
 |&#9989;
 |&#9989;
 |&#9989;
@@ -113,7 +119,9 @@ The following table is actually a shortened version of the table from the next s
 |&#9989;
 |&#9989;
 |&#9989;
+|&#9989;
 |-
+|&nbsp;
 |&nbsp;
 |&nbsp;
 |&nbsp;
@@ -129,7 +137,7 @@ The following table is actually a shortened version of the table from the next s
 |&nbsp;
 |<strong>Legend</strong>
 |&#9989;
-|colspan="8"|Named platform graphics is officially supported by this kernel
+|colspan="9"|Named platform graphics is officially supported by this kernel
 |-
 |}
 
@@ -147,8 +155,10 @@ The following table is actually a shortened version of the table from the next s
 !CFL
 !CNL
 !ICL
+!TGL
 |-
 |3.12
+|&nbsp;
 |&nbsp;
 |&nbsp;
 |&nbsp;
@@ -171,10 +181,12 @@ The following table is actually a shortened version of the table from the next s
 |&nbsp;
 |&nbsp;
 |&nbsp;
+|&nbsp;
 |-
 |3.14
 |&nbsp;
 |&#9989;
+|&nbsp;
 |&nbsp;
 |&nbsp;
 |&nbsp;
@@ -195,11 +207,13 @@ The following table is actually a shortened version of the table from the next s
 |&nbsp;
 |&nbsp;
 |&nbsp;
+|&nbsp;
 |-
 |<strong>3.16</strong>
 |<strong>LTS, April 2020</strong>
 |&#9989;
 |&#10071;
+|&nbsp;
 |&nbsp;
 |&nbsp;
 |&nbsp;
@@ -219,11 +233,13 @@ The following table is actually a shortened version of the table from the next s
 |&nbsp;
 |&nbsp;
 |&nbsp;
+|&nbsp;
 |-
 |3.18
 |&nbsp;
 |&#9989;
 |&#10071;
+|&nbsp;
 |&nbsp;
 |&nbsp;
 |&nbsp;
@@ -243,12 +259,14 @@ The following table is actually a shortened version of the table from the next s
 |&nbsp;
 |&nbsp;
 |&nbsp;
+|&nbsp;
 |-
 |4.0
 |&nbsp;
 |&#9989;
 |&#10071;
 |&#10071;
+|&nbsp;
 |&nbsp;
 |&nbsp;
 |&nbsp;
@@ -267,6 +285,7 @@ The following table is actually a shortened version of the table from the next s
 |&nbsp;
 |&nbsp;
 |&nbsp;
+|&nbsp;
 |-
 |4.2
 |&nbsp;
@@ -274,6 +293,7 @@ The following table is actually a shortened version of the table from the next s
 |&#9989;
 |&#10071;
 |&#10071;
+|&nbsp;
 |&nbsp;
 |&nbsp;
 |&nbsp;
@@ -291,6 +311,7 @@ The following table is actually a shortened version of the table from the next s
 |&nbsp;
 |&nbsp;
 |&nbsp;
+|&nbsp;
 |-
 |<strong>4.4</strong>
 |<strong>LTS, February 2022</strong>
@@ -298,6 +319,7 @@ The following table is actually a shortened version of the table from the next s
 |&#9989;
 |&#9989;
 |&#10071;
+|&nbsp;
 |&nbsp;
 |&nbsp;
 |&nbsp;
@@ -315,6 +337,7 @@ The following table is actually a shortened version of the table from the next s
 |&nbsp;
 |&nbsp;
 |&nbsp;
+|&nbsp;
 |-
 |4.6
 |&nbsp;
@@ -323,6 +346,7 @@ The following table is actually a shortened version of the table from the next s
 |&#9989;
 |&#10071;
 |&#10071;
+|&nbsp;
 |&nbsp;
 |&nbsp;
 |&nbsp;
@@ -339,6 +363,7 @@ The following table is actually a shortened version of the table from the next s
 |&nbsp;
 |&nbsp;
 |&nbsp;
+|&nbsp;
 |-
 |4.8
 |&nbsp;
@@ -347,6 +372,7 @@ The following table is actually a shortened version of the table from the next s
 |&#9989;
 |&#9989;
 |&#9989;
+|&nbsp;
 |&nbsp;
 |&nbsp;
 |&nbsp;
@@ -363,6 +389,7 @@ The following table is actually a shortened version of the table from the next s
 |&nbsp;
 |&nbsp;
 |&nbsp;
+|&nbsp;
 |-
 |4.10 [2]
 |&nbsp;
@@ -371,6 +398,7 @@ The following table is actually a shortened version of the table from the next s
 |&#9989;
 |&#9989;
 |&#9989;
+|&nbsp;
 |&nbsp;
 |&nbsp;
 |&nbsp;
@@ -387,6 +415,7 @@ The following table is actually a shortened version of the table from the next s
 |&nbsp;
 |&nbsp;
 |&nbsp;
+|&nbsp;
 |-
 |4.12
 |&nbsp;
@@ -396,6 +425,7 @@ The following table is actually a shortened version of the table from the next s
 |&#9989;
 |&#9989;
 |&#10071;
+|&nbsp;
 |&nbsp;
 |&nbsp;
 |&nbsp;
@@ -411,6 +441,7 @@ The following table is actually a shortened version of the table from the next s
 |&#10071;
 |&#10071;
 |&nbsp;
+|&nbsp;
 |-
 |<strong>4.14</strong>
 |<strong>LTS, January 2024</strong>
@@ -422,6 +453,7 @@ The following table is actually a shortened version of the table from the next s
 |&#9989;
 |&#10071;
 |&#10071;
+|&nbsp;
 |&nbsp;
 |-
 |4.15
@@ -435,6 +467,7 @@ The following table is actually a shortened version of the table from the next s
 |&#9989;
 |&#10071;
 |&nbsp;
+|&nbsp;
 |-
 |4.16
 |&nbsp;
@@ -446,6 +479,7 @@ The following table is actually a shortened version of the table from the next s
 |&#9989;
 |&#9989;
 |&#10071;
+|&nbsp;
 |&nbsp;
 |-
 |4.17
@@ -459,6 +493,7 @@ The following table is actually a shortened version of the table from the next s
 |&#9989;
 |&#9989;
 |&#10071;
+|&nbsp;
 |-
 |4.18
 |&nbsp;
@@ -471,6 +506,7 @@ The following table is actually a shortened version of the table from the next s
 |&#9989;
 |&#9989;
 |&#10071;
+|&nbsp;
 |-
 |<strong>4.19</strong>
 |<strong>LTS, December 2020</strong>
@@ -483,6 +519,7 @@ The following table is actually a shortened version of the table from the next s
 |&#9989;
 |&#9989;
 |&#10071;
+|&nbsp;
 |-
 |4.20
 |&nbsp;
@@ -495,6 +532,7 @@ The following table is actually a shortened version of the table from the next s
 |&#9989;
 |&#9989;
 |&#10071;
+|&nbsp;
 |-
 |5.0
 |&nbsp;
@@ -507,6 +545,7 @@ The following table is actually a shortened version of the table from the next s
 |&#9989;
 |&#9989;
 |&#10071;
+|&nbsp;
 |-
 |5.1
 |&nbsp;
@@ -519,6 +558,7 @@ The following table is actually a shortened version of the table from the next s
 |&#9989;
 |&#9989;
 |&#10071;
+|&nbsp;
 |-
 |5.2
 |&nbsp;
@@ -531,6 +571,7 @@ The following table is actually a shortened version of the table from the next s
 |&#9989;
 |&#9989;
 |&#9989;
+|&nbsp;
 |-
 |5.3 [3]
 |&nbsp;
@@ -543,6 +584,20 @@ The following table is actually a shortened version of the table from the next s
 |&#9989;
 |&#9989;
 |&#9989;
+|&nbsp;
+|-
+|5.4
+|&nbsp;
+|&#9989;
+|&#9989;
+|&#9989;
+|&#9989;
+|&#9989;
+|&#9989;
+|&#9989;
+|&#9989;
+|&#9989;
+|&#10071;
 |-
 |mainline
 |&nbsp;
@@ -555,7 +610,9 @@ The following table is actually a shortened version of the table from the next s
 |&#9989;
 |&#9989;
 |&#9989;
+|&#10071;
 |-
+|&nbsp;
 |&nbsp;
 |&nbsp;
 |&nbsp;
@@ -571,13 +628,14 @@ The following table is actually a shortened version of the table from the next s
 |&nbsp;
 |<strong>Legend</strong>
 |&#10071;
-|colspan="8"|Kernel has preliminary (experimental) support for the named platform graphics, we will refer to such kernels as "Preliminary/Alpha Support Kernels"
+|colspan="9"|Kernel has preliminary (experimental) support for the named platform graphics, we will refer to such kernels as "Preliminary/Alpha Support Kernels"
 |-
 |&nbsp;
 |&nbsp;
 |&#9989;
-|colspan="8"|Named platform graphics is officially supported by this kernel
+|colspan="9"|Named platform graphics is officially supported by this kernel
 |-
+|&nbsp;
 |&nbsp;
 |&nbsp;
 |&nbsp;
@@ -593,17 +651,17 @@ The following table is actually a shortened version of the table from the next s
 |&nbsp;
 |<strong>References</strong>
 |[1]
-|colspan="8"|Starting from this kernel use i915.preliminary_hw_support=1 to enable experimental support for the platform
+|colspan="9"|Starting from this kernel use i915.preliminary_hw_support=1 to enable experimental support for the platform
 |-
 |&nbsp;
 |&nbsp;
 |[2]
-|colspan="8"|Starting from this kernel use i915.alpha_support=1 to enable experimental support for the platform
+|colspan="9"|Starting from this kernel use i915.alpha_support=1 to enable experimental support for the platform
 |-
 |&nbsp;
 |&nbsp;
 |[3]
-|colspan="8"|Starting from this kernel use i915.force_probe="*" to enable experimental support for the platform, i915.alpha_support=1 is deprecated, but still available. See https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?id=7ef5ef5cdead61b8bc17493aae565962611a2918.
+|colspan="9"|Starting from this kernel use i915.force_probe="*" to enable experimental support for the platform, i915.alpha_support=1 is deprecated, but still available. See https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?id=7ef5ef5cdead61b8bc17493aae565962611a2918.
 |-
 |}
 
