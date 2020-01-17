@@ -10,21 +10,37 @@ sudo apt-get install git cmake pkg-config
 *The minimum required meson version is 0.37.0 or later*
 ```sh
 sudo apt-get install meson libdrm-dev automake libtool
+```
 
-#Take the recommended working version libva: https://github.com/intel/libva/releases/tag/2.1.1.pre1-20180601
-#For that do the following:
+Take latest libva version:
+```
 git clone https://github.com/intel/libva.git
 cd libva
-git checkout tag/2.6.0.pre1
+```
 
-#Build using make
+Or you can take the recommended working version libva (by checkout to latest `tag`):
+```
+git clone https://github.com/intel/libva.git
+cd libva
+
+# fetch available tags 
+git fetch --tags
+
+# find latest
+latest_tag=$(git describe --tags `git rev-list --tags --max-count=1`)
+git checkout $latest_tag
+```
+Build using make
+```
 ./autogen.sh
 make
-
-#To install it on your system:
+```
+To install it on your system:
+```
 make install
-
-#It can be built and installed with using meson
+```
+Also it can be built and installed with using meson
+```
 meson build
 ninja -C build
 cd build
