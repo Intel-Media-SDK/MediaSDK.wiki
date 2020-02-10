@@ -25,55 +25,56 @@ You can get it in two ways:
 
 Currently (on 23 Aug 2019) GStreamer package which installs via apt-get does not contain msdk plugin, so we need to build & install this from sources. 
 
+For build gstreamer uses `meson` and `ninja` packages.
+
+You can get `meson` through your package manager or using
+```
+pip3 install --user meson
+```
+This will install `meson` into `~/.local/bin` which may or may not be included automatically in your `PATH` by default.
+
+You should get `ninja` using your package manager or download the official release and put the ninja binary in your `PATH`.
+
 ### Build Gstreamer
 ```
 git clone https://gitlab.freedesktop.org/gstreamer/gstreamer
 cd gstreamer
-./autogen.sh
-make
-sudo make install
+meson build
+ninja -C build
+ninja -C build install
 ```
 
 ### Build gstreamer-plugins-base
 ```
-gstremear plugin base
 git clone https://gitlab.freedesktop.org/gstreamer/gst-plugins-base
 cd gst-plugins-base
-./autogen.sh
-make
-sudo make install
+meson build
+ninja -C build
+ninja -C build install
 ```
 
 ### Build gstreamer-plugins-bad
 ```
 git clone https://gitlab.freedesktop.org/gstreamer/gst-plugins-bad
 cd gst-plugins-bad
-./autogen.sh
+meson build
 ```
 
 After configure log must contains:
 ```
-configure: *** Plug-ins with dependencies that will be built:
-	msdk
+Run-time dependency libmfx found: YES 1.28
+Has header "mfx/mfxdefs.h" : YES 
+Has header "mfxvp9.h" : YES 
 ```
-Or you can check why msdk will not be built. Example of error log:
+Or can check why msdk will not be built. Example of error log:
 ```
-configure: *** checking feature: Intel MediaSDK ***
-configure: *** for plug-ins: msdk ***
-checking for GST_ALLOCATORS... yes
-checking for G_UDEV... no
-checking for LIBMFX... yes
-checking mfx/mfxdefs.h usability... yes
-checking mfx/mfxdefs.h presence... yes
-checking for mfx/mfxdefs.h... yes
-checking for LIBVA_DRM... yes
-configure: *** These plugins will not be built: msdk
+sys/msdk/meson.build:91:2: ERROR: Dependency "gudev-1.0" not found, tried pkgconfig
 ```
 
 For build & install plugins to you machine:
 ```
-make
-sudo make install
+ninja -C build
+ninja -C build install
 ```
 
 for check that plugins install:
@@ -149,6 +150,36 @@ gst-launch-1.0 \
     ! msdkvpp ! video/x-raw, width=352, height=288          \
     ! videoparse width=352 height=288 !  msdkh265enc        \
     ! filesink location=h264d_VPPresize_h265e.hevc
+```
+
+## Deprecated build method
+Since GStreamer `1.17.x development series` removed `autotools` support and switched to `meson`.
+This section contains information how-to build Gstreamer with `autotools`.
+### Build Gstreamer
+```
+git clone https://gitlab.freedesktop.org/gstreamer/gstreamer
+cd gstreamer
+./autogen.sh --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu
+make
+sudo make install
+```
+
+### Build gstreamer-plugins-base
+```
+git clone https://gitlab.freedesktop.org/gstreamer/gst-plugins-base
+cd gst-plugins-base
+./autogen.sh --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu
+make
+sudo make install
+```
+
+### Build gstreamer-plugins-bad
+```
+git clone https://gitlab.freedesktop.org/gstreamer/gst-plugins-bad
+cd gst-plugins-bad
+./autogen.sh --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu
+make
+sudo make install
 ```
 
 ## Useful links
