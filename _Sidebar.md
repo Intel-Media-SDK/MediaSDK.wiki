@@ -14,6 +14,8 @@
     - [[Media SDK CI build configurations]]
 - Running Media SDK CI tests
     - [[Run CI smoke tests]]
+- Media SDK for Windows
+    - [[Media SDK dispatcher for Windows]]
 - Additional information
     - [[Intel Graphics Support in Linux Kernels]]
     - [[Media SDK Shaders (EU Kernels)]]
