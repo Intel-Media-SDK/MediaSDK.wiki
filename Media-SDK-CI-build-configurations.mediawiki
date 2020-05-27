@@ -15,7 +15,7 @@
       <td colspan="1">
         <span>build</span>
       </td>
-      <td colspan="1">CentOS 7.3</td>
+      <td colspan="1">CentOS 7.4.1708</td>
       <td colspan="1">
         <span>-DBUILD_ALL=ON -DENABLE_ALL=ON -DENABLE_ITT=ON</span>
       </td>
@@ -32,7 +32,7 @@
     </tr>
     <tr>
       <td colspan="1">build-api-next</td>
-      <td colspan="1">CentOS 7.3</td>
+      <td colspan="1">CentOS 7.4.1708</td>
       <td colspan="1">-DBUILD_ALL=ON -DENABLE_ALL=ON -DENABLE_ITT=ON -DAPI:STRING=latest</td>
       <td colspan="1">-O2 -Wformat -Wformat-security -Wall -Werror -D_FORTIFY_SOURCE=2 -fstack-protector-strong</td>
       <td colspan="1">
@@ -45,7 +45,7 @@
     </tr>
     <tr>
       <td colspan="1">build-api-next-defconfig</td>
-      <td colspan="1">CentOS 7.6</td>
+      <td colspan="1">CentOS 7.4.1708</td>
       <td colspan="1">-DAPI:STRING=latest</td>
       <td colspan="1">-O2 -Wformat -Wformat-security -Wall -Werror -D_FORTIFY_SOURCE=2 -fstack-protector-strong</td>
       <td colspan="1">
@@ -56,19 +56,7 @@
       </td>
     </tr>
     <tr>
-      <td colspan="1">build-fastboot</td>
-      <td colspan="1">
-        <span>CentOS 7.3</span>
-      </td>
-      <td colspan="1">-DMFX_CONFIG_FILE=...</td>
-      <td colspan="1">-O2 -Wformat -Wformat-security -Wall -Werror -D_FORTIFY_SOURCE=2 -fstack-protector-strong</td>
-      <td colspan="1">
-        <span>gcc-6.3.1</span>
-      </td>
-      <td colspan="1">x11, wayland, opencl</td>
-    </tr>
-    <tr>
-      <td colspan="1">build-fastboot-gcc-9.2.0</td>
+      <td colspan="1">build-fastboot-gcc-10</td>
       <td colspan="1">
         <span>Ubuntu 18.04</span>
       </td>
@@ -77,45 +65,31 @@
       </td>
       <td colspan="1">-O2 -Wformat -Wformat-security -Wall -Werror -D_FORTIFY_SOURCE=2 -fstack-protector-strong</td>
       <td colspan="1">
-        <span style="color: rgb(0,0,0);">gcc-9.2.0</span>
+        <span style="color: rgb(0,0,0);">gcc-10.1.0</span>
       </td>
       <td colspan="1">x11, wayland, opencl</td>
     </tr>
     <tr>
-      <td>build-clang-9.0</td>
+      <td>build-clang-10.0</td>
       <td>Ubuntu 18.04</td>
       <td>-DBUILD_ALL=ON -DENABLE_ALL=ON -DENABLE_ITT=ON</td>
       <td colspan="1">-O2 -Wformat -Wformat-security -Wall -Werror -D_FORTIFY_SOURCE=2 -fstack-protector-strong</td>
       <td>
-        <span style="color: rgb(0,0,0);">clang-9</span>
+        <span style="color: rgb(0,0,0);">clang-10.0.1</span>
       </td>
       <td colspan="1">x11, wayland, opencl</td>
     </tr>
     <tr>
-      <td colspan="1">build-gcc-9.2.0</td>
+      <td colspan="1">build-gcc-10</td>
       <td colspan="1">
         <span>Ubuntu 18.04</span>
       </td>
       <td colspan="1">-DBUILD_ALL=ON -DENABLE_ALL=ON -DENABLE_ITT=ON</td>
       <td colspan="1">-O2 -Wformat -Wformat-security -Wall -Werror -D_FORTIFY_SOURCE=2 -fstack-protector-strong</td>
       <td colspan="1">
-        <span style="color: rgb(0,0,0);">gcc-9.2.0</span>
+        <span style="color: rgb(0,0,0);">gcc-10.1.0</span>
       </td>
       <td colspan="1">x11, wayland, opencl</td>
-    </tr>
-    <tr>
-      <td colspan="1">build-android</td>
-      <td colspan="1">Android P</td>
-      <td colspan="1">
-        <br/>
-      </td>
-      <td colspan="1">
-        <br/>
-      </td>
-      <td colspan="1">clang-6.0</td>
-      <td colspan="1">
-        <br/>
-      </td>
     </tr>
   </tbody>
 </table>
