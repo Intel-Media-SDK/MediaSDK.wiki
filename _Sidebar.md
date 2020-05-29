@@ -16,6 +16,7 @@
     - [[Run CI smoke tests]]
 - Media SDK for Windows
     - [[Media SDK dispatcher for Windows]]
+    - [[Media SDK for UWP applications]]
 - Additional information
     - [[Intel Graphics Support in Linux Kernels]]
     - [[Media SDK Shaders (EU Kernels)]]

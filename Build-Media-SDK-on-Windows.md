@@ -16,6 +16,8 @@
 
 * Intel® Graphics Driver. MediaSDK library DLL is provided with Intel® Graphics Driver. You can download and install drivers from [DownloadCenter](https://downloadcenter.intel.com/) or using [Intel® Driver and Support Assistant (IDSA)](https://www.intel.com/content/www/us/en/support/detect.html).
 
+* [Optional] [Windows 10 SDK version 18362](https://developer.microsoft.com/en-us/windows/downloads/sdk-archive/) to build UWP dispatcher (libmfx_uwp.vcxproj).
+
 * [Optional] [Intel® SDK for OpenCL™ Applications](https://software.intel.com/en-us/intel-opencl/download) needed for sample_plugin_opencl.
 
 
