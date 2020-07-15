@@ -47,7 +47,7 @@ If you need a debug version of ffmpeg you can try
             --disable-optimizations
 make
 ```
-### If you want to install FFmpeg on you machine:
+### If you want to install FFmpeg on your machine:
 ```
 make install
 ```
@@ -58,7 +58,7 @@ Download stream:
 wget https://fate-suite.libav.org/h264-conformance/AUD_MW_E.264
 ```
 ### Decode 
-H264 video decode and save as raw file
+H264 video decode and save as a raw file
 ```
 ffmpeg -hwaccel qsv -c:v h264_qsv -i AUD_MW_E.264  \
        -vf hwdownload,format=nv12 -pix_fmt yuv420p \
@@ -74,7 +74,7 @@ ffmpeg -loglevel debug -init_hw_device qsv=hw     \
        -c:v h264_qsv -b:v 5M -frames:v 10         \
        -y ./AUD_MW_E.h264
 ```
-Lets analyze cmd in more details:
+Let's analyze cmd in more details:
 with `-loglevel debug` FFmpeg provides more logs in cmds.
 `-init_hw_device qsv=hw` initialized mfx session and mapped as available to filters such as `hwupload` (`-filter_hw_device hw`).
 
@@ -100,14 +100,14 @@ ffmpeg -hwaccel qsv -c:v h264_qsv -i AUD_MW_E.264 \
 ```
 1:N transcoding
 ```
-ffmpeg -hwaccel qsv -c:v h264_qsv -i AUD_MW_E.264     \
-       -filter_complex "split=2[s1][s2];              \
-                        [s1]scale_qsv=1280:720[o1];   \
-                        [s2]vpp_qsv=framerate=60[o2]" \
-       -map [o1] -c:v h264_qsv -b:v 5M 5M.mp4         \
-       -map [o2] -c:v h264_qsv -b:v 4M 4M60FPS.h264
+ffmpeg -hwaccel qsv -c:v h264_qsv -i AUD_MW_60FPS.264  \
+       -filter_complex "split=2[s1][s2];               \
+                        [s1]scale_qsv=1280:720[o1];    \
+                        [s2]fps=fps=30[o2]"            \
+       -map -[o1] -c:v h264_qsv -b:v 5M 5M.mp4         \
+       -map -[o2] -c:v h264_qsv -b:v 4M 4M60FPS.h264
 ```
-For more details you can also read [Advanced Video options](http://www.ffmpeg.org/ffmpeg.html#Advanced-Video-options) on FFmpeg wiki.
+For more details, you can also read [Advanced Video options](http://www.ffmpeg.org/ffmpeg.html#Advanced-Video-options) on FFmpeg wiki.
 
 ### Advanced examples
 
