@@ -20,6 +20,7 @@
 - Additional information
     - [[Intel Graphics Support in Linux Kernels]]
     - [[Media SDK Shaders (EU Kernels)]]
+    - [[Previous Media SDK products]]
 - Multi-Frame Encode
     - [[MFE Overview]]
     - [[Media SDK MFE Architecture]]
