@@ -1,5 +1,11 @@
 [[Home]]
 
+- Media SDK for Linux
+    - [[Media SDK in Linux Distributions]]
+    - [[Intel Graphics Support in Linux Kernels]]
+- Media SDK for Windows
+    - [[Media SDK dispatcher for Windows]]
+    - [[Media SDK for UWP applications]]
 - Usage guides
     - [[Intel media stack on Ubuntu]]
     - [[Build and use ffmpeg with MediaSDK]]
@@ -14,11 +20,7 @@
     - [[Media SDK CI build configurations]]
 - Running Media SDK CI tests
     - [[Run CI smoke tests]]
-- Media SDK for Windows
-    - [[Media SDK dispatcher for Windows]]
-    - [[Media SDK for UWP applications]]
 - Additional information
-    - [[Intel Graphics Support in Linux Kernels]]
     - [[Media SDK Shaders (EU Kernels)]]
     - [[Previous Media SDK products]]
 - Multi-Frame Encode
