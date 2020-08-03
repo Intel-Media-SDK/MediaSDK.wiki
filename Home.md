@@ -1,4 +1,4 @@
-Welcome to the MediaSDK wiki! Find topics your are interested in the sidebar table of contents.
+Welcome to the Media SDK wiki! Find topics your are interested in the sidebar table of contents.
 
 Media SDK Manuals are available on-line directly in the repository:
 * [Media SDK Manual](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/doc/mediasdk-man.md)
@@ -19,3 +19,7 @@ Linux Samples Readme Documents:
 * [Metrics Monitor](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/doc/samples/readme-metrics_monitor_linux.md)
 
 Please, submit an [issue](https://github.com/Intel-Media-SDK/MediaSDK/issues/new) if any of the above documents needs to be improved or other topics covered.
+
+Find Media SDK in the following Linux distributions:
+
+[![Packaging status](https://repology.org/badge/vertical-allrepos/intel-media-sdk.svg)](https://repology.org/project/intel-media-sdk/versions)
