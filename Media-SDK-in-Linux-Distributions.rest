@@ -2,6 +2,12 @@
 
 (*) Other names and brands may be claimed as property of others.
 
+Packaging Status
+================
+
+.. image:: https://repology.org/badge/vertical-allrepos/intel-media-sdk.svg
+    :target: https://repology.org/project/intel-media-sdk/versions
+
 Ubuntu* 19.04 or later
 ======================
 
