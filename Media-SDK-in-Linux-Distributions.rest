@@ -1,0 +1,21 @@
+.. contents::
+
+(*) Other names and brands may be claimed as property of others.
+
+Ubuntu* 19.04 or later
+======================
+
+Runtime environment::
+
+  apt-get install -y \
+    intel-media-va-driver-non-free \
+    libigfxcmrt7 \
+    libmfx1 \
+    libva-drm2 \
+    libva-x11-2 \
+
+Development environment::
+
+  apt-get install -y \
+    libmfx-dev \
+    libmfx-tools
