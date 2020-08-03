@@ -13,10 +13,10 @@ Ubuntu* 19.04 or later
 
 Runtime environment::
 
+  apt-get install -y libmfx1
   apt-get install -y \
     intel-media-va-driver-non-free \
     libigfxcmrt7 \
-    libmfx1 \
     libva-drm2 \
     libva-x11-2 \
 
