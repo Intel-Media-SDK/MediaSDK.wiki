@@ -8,6 +8,41 @@ Packaging Status
 .. image:: https://repology.org/badge/vertical-allrepos/intel-media-sdk.svg
     :target: https://repology.org/project/intel-media-sdk/versions
 
+Arch Linux*
+======================
+
+Runtime environment::
+
+  pacman -S intel-media-sdk
+
+Development environment::
+
+  pacman -S libmfx
+
+Fedora* 31 or later
+======================
+
+Runtime environment::
+
+  dnf install intel-mediasdk
+  dnf install https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+  dnf install intel-media-driver
+
+Development environment::
+
+  dnf install intel-mediasdk-devel
+
+openSUSE* 15 or later
+======================
+
+Runtime environment::
+
+  zypper install intel-media-driver libmfx1
+
+Development environment::
+
+  zypper install libmfx-devel
+
 Ubuntu* 19.04 or later
 ======================
 
@@ -18,7 +53,7 @@ Runtime environment::
     intel-media-va-driver-non-free \
     libigfxcmrt7 \
     libva-drm2 \
-    libva-x11-2 \
+    libva-x11-2
 
 Development environment::
 
