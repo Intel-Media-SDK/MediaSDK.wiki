@@ -19,6 +19,27 @@ Development environment::
 
   pacman -S libmfx
 
+Debian* (Unstable, Testing)
+======================
+
+Runtime environment::
+
+  apt-get install -y libmfx1
+  # This will fetch intel-media-va-driver (from free repo channel)
+  apt-get install -y \
+    libigfxcmrt7 \
+    libva-drm2 \
+    libva-x11-2
+  # This will replace driver with intel-media-va-driver-non-free
+  add-apt-repository non-free
+  apt-get install -y intel-media-va-driver-non-free
+
+Development environment::
+
+  apt-get install -y \
+    libmfx-dev \
+    libmfx-tools
+
 Fedora* 31 or later
 ======================
 
