@@ -19,6 +19,17 @@ Development environment::
 
   pacman -S libmfx
 
+Clear Linux*
+======================
+
+Runtime environment::
+
+  swupd bundle-add os-utils-gui
+
+Development environment::
+
+  swupd bundle-add devpkg-mediasdk
+
 Debian* (Unstable, Testing)
 ======================
 
