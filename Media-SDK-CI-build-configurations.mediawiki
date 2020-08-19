@@ -15,7 +15,7 @@
       <td colspan="1">
         <span>build</span>
       </td>
-      <td colspan="1">CentOS 7.4.1708</td>
+      <td colspan="1">CentOS 8.1.1911</td>
       <td colspan="1">
         <span>-DBUILD_ALL=ON -DENABLE_ALL=ON -DENABLE_ITT=ON</span>
       </td>
@@ -23,7 +23,7 @@
         <span>-O2 -Wformat -Wformat-security -Wall -Werror -D_FORTIFY_SOURCE=2 -fstack-protector-strong</span>
       </td>
       <td colspan="1">
-        <span>gcc-6.3.1</span>
+        <span>gcc-8.3.1</span>
       </td>
       <td colspan="1">
         <span>x11, wayland<span>, opencl</span>
@@ -32,11 +32,11 @@
     </tr>
     <tr>
       <td colspan="1">build-api-next</td>
-      <td colspan="1">CentOS 7.4.1708</td>
+      <td colspan="1">CentOS 8.1.1911</td>
       <td colspan="1">-DBUILD_ALL=ON -DENABLE_ALL=ON -DENABLE_ITT=ON -DAPI:STRING=latest</td>
       <td colspan="1">-O2 -Wformat -Wformat-security -Wall -Werror -D_FORTIFY_SOURCE=2 -fstack-protector-strong</td>
       <td colspan="1">
-        <span>gcc-6.3.1</span>
+        <span>gcc-8.3.1</span>
       </td>
       <td colspan="1">
         <span>x11, wayland<span>, opencl</span>
@@ -45,11 +45,11 @@
     </tr>
     <tr>
       <td colspan="1">build-api-next-defconfig</td>
-      <td colspan="1">CentOS 7.4.1708</td>
+      <td colspan="1">CentOS 8.1.1911</td>
       <td colspan="1">-DAPI:STRING=latest</td>
       <td colspan="1">-O2 -Wformat -Wformat-security -Wall -Werror -D_FORTIFY_SOURCE=2 -fstack-protector-strong</td>
       <td colspan="1">
-        <span>gcc-6.3.1</span>
+        <span>gcc-8.3.1</span>
       </td>
       <td colspan="1">
         <p>opencl,no x11, no wayland</p>
