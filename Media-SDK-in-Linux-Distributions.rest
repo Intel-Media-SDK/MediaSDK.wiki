@@ -92,3 +92,15 @@ Development environment::
   apt-get install -y \
     libmfx-dev \
     libmfx-tools
+
+Intel Graphics Repositories
+===========================
+
+`GPGPU Documents site <https://dgpu-docs.intel.com/index.html>`_ provides documentation and instructions for installing, deploying, and updating Intel software to enable general purpose GPU (GPGPU) capabilities for Linux*-based operating system distributions.
+
+Supported platforms:
+
+- `Red Hat* 8.2 <https://dgpu-docs.intel.com/installation-guides/redhat/redhat-8.2.html>`_
+- `Red Hat* 8.1 <https://dgpu-docs.intel.com/installation-guides/redhat/redhat-8.1.html>`_
+- `SUSE* 15 SP1 <https://dgpu-docs.intel.com/installation-guides/suse/suse-15sp1.html>`_
+- `Ubuntu* 20.04 (focal) <https://dgpu-docs.intel.com/installation-guides/ubuntu/ubuntu-focal.html>`_
