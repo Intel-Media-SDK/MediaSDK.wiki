@@ -6,12 +6,16 @@
 - Media SDK for Windows
     - [[Media SDK dispatcher for Windows]]
     - [[Media SDK for UWP applications]]
+- FFmpeg QSV
+    - [[Build and use ffmpeg with MediaSDK]]
+    - [[RTMP streaming with FFmpeg and MediaSDK]]
+    - [[FFmpeg QSV Multi GPU Selection on Linux]]
+- GStreamer MSDK
+    - [[Build and use GStreamer with MediaSDK]]
+- Docker
+    - [[Running on GPU under docker]]
 - Usage guides
     - [[Intel media stack on Ubuntu]]
-    - [[Build and use ffmpeg with MediaSDK]]
-    - [[Build and use GStreamer with MediaSDK]]
-    - [[RTMP streaming with FFmpeg and MediaSDK]]
-    - [[Running on GPU under docker]]
     - [[Performance monitoring and debug]]
 - Building Media SDK
     - [[Build Media SDK on Ubuntu]]
