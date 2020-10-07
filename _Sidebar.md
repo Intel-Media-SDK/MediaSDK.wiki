@@ -8,7 +8,7 @@
     - [[Media SDK for UWP applications]]
 - FFmpeg QSV
     - [[Build FFmpeg QSV]]
-    - [[RTMP streaming with FFmpeg and MediaSDK]]
+    - [[RTMP streaming with FFmpeg QSV]]
     - [[FFmpeg QSV Multi GPU Selection on Linux]]
 - GStreamer MSDK
     - [[Build and use GStreamer with MediaSDK]]
