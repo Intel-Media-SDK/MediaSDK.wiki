@@ -21,23 +21,23 @@ on how to achieve better quality and performance with ffmpeg-qsv.
 Transcoding
 -----------
 
-To schedule on ``/dev/dri/remderD128``::
+To schedule on ``/dev/dri/renderD128``::
 
   ffmpeg -hwaccel qsv -qsv_device /dev/dri/renderD128 -c:v h264_qsv -i AUD_MW_E.264 -c:v h264_qsv -y out.264
 
-To schedule on ``/dev/dri/remderD129``::
+To schedule on ``/dev/dri/renderD129``::
 
   ffmpeg -hwaccel qsv -qsv_device /dev/dri/renderD129 -c:v h264_qsv -i AUD_MW_E.264 -c:v h264_qsv -y out.264
 
 Decoding
 --------
 
-To schedule on ``/dev/dri/remderD128``::
+To schedule on ``/dev/dri/renderD128``::
 
   ffmpeg -hwaccel qsv -qsv_device /dev/dri/renderD128 \
     -c:v h264_qsv -i AUD_MW_E.264 -vf hwdownload,format=nv12 -pix_fmt yuv420p -y out.yuv
 
-To schedule on ``/dev/dri/remderD129``::
+To schedule on ``/dev/dri/renderD129``::
 
   ffmpeg -hwaccel qsv -qsv_device /dev/dri/renderD129 \
     -c:v h264_qsv -i AUD_MW_E.264 -vf hwdownload,format=nv12 -pix_fmt yuv420p -y out.yuv
@@ -45,12 +45,12 @@ To schedule on ``/dev/dri/remderD129``::
 Encoding
 --------
 
-To schedule on ``/dev/dri/remderD128``::
+To schedule on ``/dev/dri/renderD128``::
 
   ffmpeg -init_hw_device vaapi=va:/dev/dri/renderD128 -init_hw_device qsv=hw@va \
     -f rawvideo -pix_fmt yuv420p -s:v 176x144 -i AUD_MW_E.yuv -c:v h264_qsv -y out.h264
 
-To schedule on ``/dev/dri/remderD129``::
+To schedule on ``/dev/dri/renderD129``::
 
   ffmpeg -init_hw_device vaapi=va:/dev/dri/renderD129 -init_hw_device qsv=hw@va \
     -f rawvideo -pix_fmt yuv420p -s:v 176x144 -i AUD_MW_E.yuv -c:v h264_qsv -y out.h264
@@ -58,12 +58,12 @@ To schedule on ``/dev/dri/remderD129``::
 Encoding w/ YUV HW Upload
 -------------------------
 
-To schedule on ``/dev/dri/remderD128``::
+To schedule on ``/dev/dri/renderD128``::
 
   ffmpeg -init_hw_device vaapi=va:/dev/dri/renderD128 -init_hw_device qsv=hw@va -filter_hw_device hw \
     -f rawvideo -pix_fmt yuv420p -s:v 176x144 -i AUD_MW_E.yuv -vf hwupload=extra_hw_frames=64,format=qsv -c:v h264_qsv -y out.h264
 
-To schedule on ``/dev/dri/remderD129``::
+To schedule on ``/dev/dri/renderD129``::
 
   ffmpeg -init_hw_device vaapi=va:/dev/dri/renderD129 -init_hw_device qsv=hw@va -filter_hw_device hw \
     -f rawvideo -pix_fmt yuv420p -s:v 176x144 -i AUD_MW_E.yuv -vf hwupload=extra_hw_frames=64,format=qsv -c:v h264_qsv -y out.h264
