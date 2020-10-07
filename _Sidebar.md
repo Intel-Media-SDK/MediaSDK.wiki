@@ -11,7 +11,7 @@
     - [[RTMP streaming with FFmpeg QSV]]
     - [[FFmpeg QSV Multi GPU Selection on Linux]]
 - GStreamer MSDK
-    - [[Build and use GStreamer with MediaSDK]]
+    - [[Build GStreamer MSDK]]
 - Docker
     - [[Running on GPU under docker]]
 - Usage guides
