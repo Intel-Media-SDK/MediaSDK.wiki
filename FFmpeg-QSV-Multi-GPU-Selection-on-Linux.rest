@@ -20,8 +20,8 @@ This article does not attempt to focus on the best performance, example command 
 simplified as much as possible to just expolore scheduling options. Refer to other materials
 on how to achieve better quality and performance with ffmpeg-qsv.
 
-Transcoding
------------
+Transcoding w/ QSV Decoder in Pipeline
+--------------------------------------
 
 To schedule on ``/dev/dri/renderD128``::
 
@@ -30,6 +30,17 @@ To schedule on ``/dev/dri/renderD128``::
 To schedule on ``/dev/dri/renderD129``::
 
   ffmpeg -hwaccel qsv -qsv_device /dev/dri/renderD129 -c:v h264_qsv -i AUD_MW_E.264 -c:v h264_qsv -y out.264
+
+Transcoding w/o QSV Decoder in Pipeline
+---------------------------------------
+
+To schedule on ``/dev/dri/renderD128``::
+
+  ffmpeg -init_hw_device vaapi=va:/dev/dri/renderD128 -init_hw_device qsv=hw@va -c:v h264 -i AUD_MW_E.264 -c:v h264_qsv -y out.264
+
+To schedule on ``/dev/dri/renderD129``::
+
+  ffmpeg -init_hw_device vaapi=va:/dev/dri/renderD129 -init_hw_device qsv=hw@va -c:v h264 -i AUD_MW_E.264 -c:v h264_qsv -y out.264
 
 Decoding
 --------
