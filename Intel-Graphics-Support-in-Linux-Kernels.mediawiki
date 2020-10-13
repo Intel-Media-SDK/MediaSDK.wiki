@@ -13,6 +13,8 @@ While tables in this section give understanding whether [https://www.kernel.org/
 
 ==LTS and latest kernels==
 
+'''NOTE''': Kernel support dates might change! For the most up to date information, check against official kernel documentation: [https://www.kernel.org/category/releases.html Active kernel releases].
+
 The following table is actually a shortened version of the table from the next section. The difference between the tables is that the table in the current section lists only those kernels which:
 * Are currently actively supported (which are not EOL)
 * Have official support for the named platform
@@ -83,7 +85,7 @@ The following table is actually a shortened version of the table from the next s
 |&nbsp;
 |-
 |<strong>4.19</strong>
-|<strong>LTS, December 2020</strong>
+|<strong>LTS, December 2024</strong>
 |&#9989;
 |&#9989;
 |&#9989;
@@ -95,8 +97,8 @@ The following table is actually a shortened version of the table from the next s
 |&nbsp;
 |&nbsp;
 |-
-|5.4
-|&nbsp;
+|<strong>5.4</strong>
+|<strong>LTS, December 2025</strong>
 |&#9989;
 |&#9989;
 |&#9989;
