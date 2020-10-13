@@ -121,7 +121,7 @@ The following table is actually a shortened version of the table from the next s
 |&#9989;
 |&#9989;
 |&#9989;
-|&nbsp;
+|&#9989;
 |-
 |&nbsp;
 |&nbsp;
@@ -672,6 +672,43 @@ The following table is actually a shortened version of the table from the next s
 * <strong>Preliminary/Alpha Support Kernels</strong> are kernels where support for the named Intel Graphics exists, but is experimental and not officially supported. To try the support you will need to boot the kernel with the special module parameter. Pay attention that the parameter was renamed: starting from kernel 4.10 you need to use i915.alpha_support=1 instead of i915.preliminary_hw_support=1. Please, avoid usage of such kernels unless told otherwise by kernel engineers.
 
 =Commits which removed Preliminary/Alpha Support Flags=
+
+==TGL==
+
+See: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?id=3492d170513a3d0a0f75ebb0d5bfbdf1f9608ccf
+
+<pre>
+commit 3492d170513a3d0a0f75ebb0d5bfbdf1f9608ccf
+Author: José Roberto de Souza <jose.souza@intel.com>
+Date:   Tue Feb 18 15:08:22 2020 -0800
+
+    drm/i915/tgl: Remove require_force_probe protection
+
+    We have a few TGL machines in our CI and it is mostly green with
+    failures in tests that will not impact future Linux installations.
+    Also there is no warnings, errors, flickering or any visual defects
+    while doing ordinary tasks like browsing and editing documents in a
+    dual monitor setup.
+
+    As a reminder i915.require_force_probe was created to protect
+    future Linux installation's iso images that might contain a
+    kernel from the enabling time of the new platform. Without this
+    protection most of linux installation was recommending
+    nomodeset option during installation that was getting stick
+    there after installation.
+
+    Reference: https://intel-gfx-ci.01.org/tree/drm-tip/fi-tgl-u.html
+    Reference: https://intel-gfx-ci.01.org/tree/drm-tip/shard-tglb.html
+    Cc: James Ausmus <james.ausmus@intel.com>
+    Cc: Jani Saarinen <jani.saarinen@intel.com>
+    Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
+    Cc: Jani Nikula <jani.nikula@intel.com>
+    Cc: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+    Signed-off-by: José Roberto de Souza <jose.souza@intel.com>
+    Acked-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+    Reviewed-by: Lucas De Marchi <lucas.demarchi@intel.com>
+    Link: https://patchwork.freedesktop.org/patch/msgid/20200218230822.66801-1-jose.souza@intel.com
+</pre>
 
 ==ICL==
 
