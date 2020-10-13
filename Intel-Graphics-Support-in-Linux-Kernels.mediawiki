@@ -511,7 +511,7 @@ The following table is actually a shortened version of the table from the next s
 |&nbsp;
 |-
 |<strong>4.19</strong>
-|<strong>LTS, December 2020</strong>
+|<strong>LTS, December 2024</strong>
 |&#9989;
 |&#9989;
 |&#9989;
@@ -589,7 +589,7 @@ The following table is actually a shortened version of the table from the next s
 |&nbsp;
 |-
 |5.4
-|&nbsp;
+|<strong>LTS, December 2025</strong>
 |&#9989;
 |&#9989;
 |&#9989;
@@ -612,7 +612,7 @@ The following table is actually a shortened version of the table from the next s
 |&#9989;
 |&#9989;
 |&#9989;
-|&#10071;
+|&#9989;
 |-
 |&nbsp;
 |&nbsp;
