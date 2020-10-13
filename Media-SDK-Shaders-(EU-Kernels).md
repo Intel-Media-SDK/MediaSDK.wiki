@@ -28,9 +28,9 @@ Pre-built binary kernels:
 | ------------- | ------------------- |
 |[genx_fcopy_gen8_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/isa/genx_fcopy_gen8_isa.cpp)|BDW|
 |[genx_fcopy_gen9_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/isa/genx_fcopy_gen9_isa.cpp)|SKL, BXT, KBL, CFL, GLK|
-|[genx_fcopy_gen10_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/isa/genx_fcopy_gen10_isa.cpp)|CNL|
 |[genx_fcopy_gen11_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/isa/genx_fcopy_gen11_isa.cpp)|ICL|
 |[genx_fcopy_gen11lp_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/isa/genx_fcopy_gen11lp_isa.cpp)|ICL-LP (Low Power)|
+|[genx_fcopy_gen12lp_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/field_copy/isa/genx_fcopy_gen12lp_isa.cpp)|TGL, DG1|
 
 ## Look Ahead kernels
 
@@ -58,6 +58,7 @@ Pre-built binary kernels:
 |[genx_simple_me_gen9_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/isa/genx_simple_me_gen9_isa.cpp)|SKL, BXT, KBL, CFL, GLK|
 |[genx_simple_me_gen11_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/isa/genx_simple_me_gen11_isa.cpp)|ICL|
 |[genx_simple_me_gen11lp_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/isa/genx_simple_me_gen11lp_isa.cpp)|ICL-LP (Low Power)|
+|[genx_simple_me_gen12lp_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/isa/genx_simple_me_gen12lp_isa.cpp)|TGL, DG1|
 
 ## Weighted Prediction (Fade Detection) kernels
 
@@ -70,10 +71,10 @@ Pre-built binary kernels:
 
 | Binary kernel | Supported platforms |
 | ------------- | ------------------- |
-|[genx_skl_histogram_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/isa/genx_skl_histogram_isa.cpp)|SKL, BXT, KBL, CFL, GLK|
-|[genx_cnl_histogram_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/isa/genx_cnl_histogram_isa.cpp)|CNL|
-|[genx_icl_histogram_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/isa/genx_icl_histogram_isa.cpp)|ICL|
-|[genx_icllp_histogram_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/isa/genx_icllp_histogram_isa.cpp)|ICL-LP (Low Power)|
+|[genx_histogram_gen9_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/isa/genx_histogram_gen9_isa.cpp)|SKL, BXT, KBL, CFL, GLK|
+|[genx_simple_me_gen11_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/isa/genx_simple_me_gen11_isa.cpp)|ICL|
+|[genx_simple_me_gen11lp_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/isa/genx_simple_me_gen11lp_isa.cpp)|ICL-LP (Low Power)|
+|[genx_simple_me_gen12lp_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/isa/genx_simple_me_gen12lp_isa.cpp)|TGL, DG1|
 
 ## GPU copy and horizontal mirroring kernels
 
@@ -96,9 +97,9 @@ Pre-built binary kernels:
 | ------------- | ------------------- |
 |[genx_copy_kernel_gen8_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/copy_kernels/isa/genx_copy_kernel_gen8_isa.cpp)|BDW|
 |[genx_copy_kernel_gen8_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/copy_kernels/isa/genx_copy_kernel_gen9_isa.cpp)|SKL, BXT, KBL, CFL, GLK|
-|[genx_copy_kernel_gen10_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/copy_kernels/isa/genx_copy_kernel_gen10_isa.cpp)|CNL|
 |[genx_copy_kernel_gen11_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/copy_kernels/isa/genx_copy_kernel_gen11_isa.cpp)|ICL|
 |[genx_copy_kernel_gen11lp_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/copy_kernels/isa/genx_copy_kernel_gen11lp_isa.cpp)|ICL-LP (Low Power)|
+|[genx_copy_kernel_gen12lp_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/copy_kernels/isa/genx_copy_kernel_gen12lp_isa.cpp)|TGL, DG1|
 
 ## Motion compensation and merge kernels
 
@@ -115,6 +116,7 @@ Pre-built binary kernels:
 |[genx_mc_gen9_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/isa/genx_mc_gen9_isa.cpp)|SKL, KBL, CFL, BXT, GLK|
 |[genx_mc_gen11_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/isa/genx_mc_gen11_isa.cpp)|ICL|
 |[genx_mc_gen11lp_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/isa/genx_mc_gen11lp_isa.cpp)|ICL-LP (Low Power)|
+|[genx_mc_gen12lp_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/isa/genx_mc_gen12lp_isa.cpp)|TGL, DG1|
 
 ## Motion Estimation kernels (runs on VME)
 
@@ -131,6 +133,7 @@ Pre-built binary kernels:
 |[genx_me_gen9_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/isa/genx_me_gen9_isa.cpp)|SKL, KBL, CFL, BXT, GLK|
 |[genx_me_gen11_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/isa/genx_me_gen11_isa.cpp)|ICL|
 |[genx_me_gen11lp_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/isa/genx_me_gen11lp_isa.cpp)|ICL-LP (Low Power)|
+|[genx_me_gen12lp_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/isa/genx_me_gen12lp_isa.cpp)|TGL, DG1|
 
 ## Spatial filtering kernels
 
@@ -147,6 +150,7 @@ Pre-built binary kernels:
 |[genx_sd_gen9_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/isa/genx_sd_gen9_isa.cpp)|SKL, KBL, CFL, BXT, GLK|
 |[genx_sd_gen11_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/isa/genx_sd_gen11_isa.cpp)|ICL|
 |[genx_sd_gen11lp_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/isa/genx_sd_gen11lp_isa.cpp)|ICL-LP (Low power)|
+|[genx_sd_gen12lp_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/mctf/isa/genx_sd_gen12lp_isa.cpp)|TGL, DG1|
 
 ## Resizing kernels
 
@@ -165,9 +169,9 @@ Pre-built binary kernels:
 | ------------- | ------------------- |
 |[genx_scd_gen8_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/asc/isa/genx_scd_gen8_isa.cpp)|BDW|
 |[genx_scd_gen9_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/asc/isa/genx_scd_gen9_isa.cpp)|SKL, BXT, KBL, CFL, GLK|
-|[genx_scd_gen10_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/asc/isa/genx_scd_gen10_isa.cpp)|CNL|
 |[genx_scd_gen11_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/asc/isa/genx_scd_gen11_isa.cpp)|ICL|
 |[genx_scd_gen11lp_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/asc/isa/genx_scd_gen11lp_isa.cpp)|ICL-LP (Low Power)|
+|[genx_scd_gen12lp_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/asc/isa/genx_scd_gen12lp_isa.cpp)|TGL, DG1|
 
 # Runtime prerequisites
 
