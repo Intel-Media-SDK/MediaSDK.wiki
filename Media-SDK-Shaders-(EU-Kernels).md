@@ -54,12 +54,10 @@ Pre-built binary kernels:
 
 | Binary kernel | Supported platforms |
 | ------------- | ------------------- |
-|[genx_hsw_simple_me_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/isa/genx_hsw_simple_me_isa.cpp)|HSW|
-|[genx_bdw_simple_me_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/isa/genx_bdw_simple_me_isa.cpp)|BDW|
-|[genx_skl_simple_me_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/isa/genx_skl_simple_me_isa.cpp)|SKL, BXT, KBL, CFL, GLK|
-|[genx_cnl_simple_me_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/isa/genx_cnl_simple_me_isa.cpp)|CNL|
-|[genx_icl_simple_me_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/isa/genx_icl_simple_me_isa.cpp)|ICL|
-|[genx_icllp_simple_me_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/isa/genx_icllp_simple_me_isa.cpp)|ICL-LP (Low Power)|
+|[genx_simple_me_gen8_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/isa/genx_simple_me_gen8_isa.cpp)|BDW|
+|[genx_simple_me_gen9_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/isa/genx_simple_me_gen9_isa.cpp)|SKL, BXT, KBL, CFL, GLK|
+|[genx_simple_me_gen11_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/isa/genx_simple_me_gen11_isa.cpp)|ICL|
+|[genx_simple_me_gen11lp_isa.cpp](https://github.com/Intel-Media-SDK/MediaSDK/blob/master/_studio/mfx_lib/genx/h264_encode/isa/genx_simple_me_gen11lp_isa.cpp)|ICL-LP (Low Power)|
 
 ## Weighted Prediction (Fade Detection) kernels
 
