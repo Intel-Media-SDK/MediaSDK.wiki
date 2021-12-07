@@ -13,4 +13,4 @@ Prerequisites:
     - Intel Graphics Driver version 26.20.100.6911 or newer
 
 ## Limitations
-UWP applications can use only Media SDK hardware implementation: software library and plugins are not supported.
+UWP applications can use only Media SDK hardware implementation: software library and plugins are not supported, OneVPL is not supported. Refer to MediaSDK Support Matrix for platform support list.
