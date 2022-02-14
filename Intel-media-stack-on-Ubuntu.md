@@ -50,7 +50,7 @@ vainfo: Supported profile and entrypoints
 After that you can try to run the following command lines to verify that media stack is functional:
 ```
 export LIBVA_DRIVER_NAME=iHD
-wget https://fate-suite.libav.org/h264-conformance/AUD_MW_E.264
+wget https://github.com/lu-zero/fate-samples/raw/master/h264-conformance/AUD_MW_E.264
 
 # Decode H.264 video stream w/ maximum speed
 /usr/share/mfx/samples/sample_decode h264 -i AUD_MW_E.264
